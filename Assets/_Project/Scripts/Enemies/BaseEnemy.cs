@@ -74,17 +74,6 @@ public abstract class BaseEnemy : MonoBehaviour
     // EXTERNAL PHYSICS
     // ============================================================
 
-    /*
-     * External forces are stored here until the enemy's
-     * movement script consumes them during FixedUpdate.
-     *
-     * Examples:
-     *
-     * - gravity
-     * - explosions
-     * - knockback
-     * - tractor beams
-     */
     private Vector2 pendingExternalForce;
 
 
@@ -287,12 +276,6 @@ public abstract class BaseEnemy : MonoBehaviour
     }
 
 
-    /*
-     * Moving enemy classes call this at the beginning
-     * of FixedUpdate.
-     *
-     * The force is returned and then cleared.
-     */
     protected Vector2 ConsumeExternalForces()
     {
         Vector2 force =
@@ -339,9 +322,6 @@ public abstract class BaseEnemy : MonoBehaviour
             distance;
 
 
-        /*
-         * Prevent the denominator from approaching zero.
-         */
         float safeDistance =
             Mathf.Max(
                 distance,
@@ -349,17 +329,6 @@ public abstract class BaseEnemy : MonoBehaviour
             );
 
 
-        /*
-         * Newton's Law of Universal Gravitation:
-         *
-         *           G M m
-         *     F = ----------
-         *             r²
-         *
-         * G = gravityConstant
-         * M = gravity source mass
-         * m = enemy mass
-         */
         float gravityForceMagnitude =
             gravityConstant *
             gravitySourceMass *

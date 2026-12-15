@@ -1372,7 +1372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47d8aaeb1edaac041a08156b90f20c4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AITestNavigation
-  menuScene: AI_Menu
+  menuScene: MainMenu
 --- !u!4 &1369520915
 Transform:
   m_ObjectHideFlags: 0

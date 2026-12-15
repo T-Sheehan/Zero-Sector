@@ -174,14 +174,6 @@ public class GravityWell2D : MonoBehaviour
         if (!affectedEnemies.Add(enemy))
             return;
 
-
-        /*
-         * BaseEnemy owns the enemy-side inverse-square
-         * gravity calculation.
-         *
-         * Every enemy derived from BaseEnemy now gets
-         * this behaviour automatically.
-         */
         enemy.ApplyInverseSquareGravity(
             transform.position,
             planetMass,

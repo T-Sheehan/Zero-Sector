@@ -7,7 +7,6 @@ public class ScoreUI : MonoBehaviour
 
     private ScoreManager scoreManager;
 
-
     private void Awake()
     {
         if (scoreText == null)
@@ -16,18 +15,15 @@ public class ScoreUI : MonoBehaviour
         }
     }
 
-
     private void OnEnable()
     {
         BindScoreManager();
     }
 
-
     private void Start()
     {
         BindScoreManager();
     }
-
 
     private void Update()
     {
@@ -36,7 +32,6 @@ public class ScoreUI : MonoBehaviour
             BindScoreManager();
         }
     }
-
 
     private void BindScoreManager()
     {
@@ -55,15 +50,13 @@ public class ScoreUI : MonoBehaviour
         UpdateScore(scoreManager.CurrentScore);
     }
 
-
     private void UpdateScore(int score)
     {
         if (scoreText != null)
         {
-            scoreText.text = "Score: " + score;
+            scoreText.text = score.ToString("D6");
         }
     }
-
 
     private void UnbindScoreManager()
     {
@@ -74,7 +67,6 @@ public class ScoreUI : MonoBehaviour
 
         scoreManager = null;
     }
-
 
     private void OnDisable()
     {

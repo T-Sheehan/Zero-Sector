@@ -3,74 +3,37 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
-    // Individual member of an encounter.
-    [System.Serializable]
-    public class SpawnMember
-    {
-        public GameObject prefab;
-
-        // Position relative to the group's spawn centre.
-        public Vector2 offset;
-
-        [Tooltip("Approximate world-space radius of this enemy.")]
-        [Min(0f)]
-        public float clearanceRadius = 0.25f;
-    }
-
-    // An encounter can contain one enemy or an entire group.
-    [System.Serializable]
-    public class SpawnEncounter
-    {
-        public string encounterName;
-
-        [Min(0f)]
-        public float spawnWeight = 1f;
-
-        [Min(0)]
-        public int minimumSector = 0;
-
-        [Tooltip("Automatically assign Chasers to the leader in this group.")]
-        public bool linkChaserFormation;
-
-        public SpawnMember[] members;
-    }
-
-
-    [Header("Encounters")]
-    [SerializeField] private SpawnEncounter[] encounters;
+    [Header("Enemy Prefabs")]
+    [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private Transform enemyParent;
-
 
     [Header("Spawn Area")]
     [SerializeField] private Transform spawnAreaCenter;
-    [SerializeField] private Vector2 spawnAreaSize = new Vector2(40f, 40f);
-
+    [SerializeField]
+    private Vector2 spawnAreaSize =
+        new Vector2(80f, 80f);
 
     [Header("Spawn Rules")]
-    [Min(0f)]
     [SerializeField] private float offscreenPadding = 0.05f;
-
-    [Min(0f)]
     [SerializeField] private float minimumEnemySpacing = 1.5f;
-
-    [Min(1)]
+    [SerializeField] private float enemyClearanceRadius = 0.75f;
     [SerializeField] private int maxSpawnAttempts = 50;
-
-    [Tooltip("Layers containing planets, asteroids and other obstacles.")]
     [SerializeField] private LayerMask blockingLayers;
 
+    [Header("Wave Scaling")]
+    [SerializeField] private int startingEnemyCount = 3;
+    [SerializeField] private int enemiesAddedPerWave = 1;
+    [SerializeField] private int maxEnemiesPerSector = 15;
+    [SerializeField] private int maxActiveEnemies = 40;
 
-    [Header("Sector Scaling")]
-    [Min(0)]
-    [SerializeField] private int startingEnemyCount = 2;
+    [Header("Chaser Formations")]
+    [SerializeField, Range(1, 4)]
+    private int followersPerLeader = 2;
 
-    [Min(0)]
-    [SerializeField] private int maxEnemiesPerSector = 20;
-
+    [SerializeField] private float formationSpacing = 2f;
 
     [Header("References")]
     [SerializeField] private Camera gameplayCamera;
-
 
     [Header("Settings")]
     [SerializeField] private bool activated = true;
@@ -87,7 +50,7 @@ public class SpawnManager : MonoBehaviour
 
 
     // =========================================================
-    // SECTOR SPAWNING
+    // AUTOMATIC WAVE SPAWNING
     // =========================================================
 
     public void SpawnSector(int sectorIndex)
@@ -95,327 +58,357 @@ public class SpawnManager : MonoBehaviour
         if (!CanSpawn())
             return;
 
-        int remainingBudget = Mathf.Clamp(
-            startingEnemyCount + sectorIndex,
+        List<Vector2> existingPositions =
+            GetExistingEnemyPositions();
+
+        int availableCapacity = Mathf.Max(
+            0,
+            maxActiveEnemies - existingPositions.Count
+        );
+
+        int requestedEnemies = Mathf.Clamp(
+            startingEnemyCount +
+            Mathf.Max(0, sectorIndex) * enemiesAddedPerWave,
             0,
             maxEnemiesPerSector
         );
 
-        List<Vector2> spawnedPositions = GetExistingEnemyPositions();
+        int remainingBudget = Mathf.Min(
+            requestedEnemies,
+            availableCapacity
+        );
 
         Physics2D.SyncTransforms();
 
         while (remainingBudget > 0)
         {
-            List<SpawnEncounter> availableEncounters =
-                GetAvailableEncounters(sectorIndex, remainingBudget);
+            List<GameObject> availablePrefabs =
+                GetAvailablePrefabs(remainingBudget);
 
             bool spawned = false;
 
-            // If one encounter cannot fit, try another.
-            while (availableEncounters.Count > 0)
+            while (availablePrefabs.Count > 0)
             {
-                SpawnEncounter encounter =
-                    SelectWeightedEncounter(availableEncounters);
+                int randomIndex = Random.Range(
+                    0,
+                    availablePrefabs.Count
+                );
 
-                if (encounter == null)
-                    break;
+                GameObject prefab =
+                    availablePrefabs[randomIndex];
 
-                if (TrySpawnEncounter(encounter, spawnedPositions))
+                availablePrefabs.RemoveAt(randomIndex);
+
+                int spawnedCount = TrySpawnEnemy(
+                    prefab,
+                    remainingBudget,
+                    existingPositions
+                );
+
+                if (spawnedCount > 0)
                 {
-                    remainingBudget -= encounter.members.Length;
+                    remainingBudget -= spawnedCount;
+
                     spawned = true;
                     break;
                 }
-
-                availableEncounters.Remove(encounter);
             }
 
-            // Prevent an infinite loop if no valid spawn exists.
+            // Stop if nothing can be spawned safely.
             if (!spawned)
-            {
-                Debug.LogWarning(
-                    $"SpawnManager: Could not spend remaining enemy budget of {remainingBudget}."
-                );
-
                 break;
-            }
         }
     }
 
 
     // =========================================================
-    // MANUAL ENCOUNTER SPAWNING
+    // ENEMY SELECTION
     // =========================================================
 
-    // Allows other systems to request a specific encounter by name.
-    public bool SpawnGroup(string encounterName)
-    {
-        if (!CanSpawn())
-            return false;
-
-        foreach (SpawnEncounter encounter in encounters)
-        {
-            if (encounter == null)
-                continue;
-
-            if (encounter.encounterName != encounterName)
-                continue;
-
-            if (!IsValidEncounter(encounter))
-                return false;
-
-            Physics2D.SyncTransforms();
-
-            return TrySpawnEncounter(
-                encounter,
-                GetExistingEnemyPositions()
-            );
-        }
-
-        Debug.LogWarning(
-            $"SpawnManager: Encounter '{encounterName}' was not found."
-        );
-
-        return false;
-    }
-
-
-    // =========================================================
-    // ENCOUNTER SELECTION
-    // =========================================================
-
-    private List<SpawnEncounter> GetAvailableEncounters(
-        int sectorIndex,
+    private List<GameObject> GetAvailablePrefabs(
         int remainingBudget)
     {
-        List<SpawnEncounter> available =
-            new List<SpawnEncounter>();
+        List<GameObject> available =
+            new List<GameObject>();
 
-        foreach (SpawnEncounter encounter in encounters)
+        foreach (GameObject prefab in enemyPrefabs)
         {
-            if (!IsValidEncounter(encounter))
+            if (prefab == null)
                 continue;
 
-            if (encounter.spawnWeight <= 0f)
+            if (prefab.GetComponent<BaseEnemy>() == null)
                 continue;
 
-            // Encounter has not been unlocked yet.
-            if (sectorIndex < encounter.minimumSector)
-                continue;
+            if (IsLeader(prefab))
+            {
+                // A formation requires a leader and
+                // at least one follower.
+                if (remainingBudget < 2 ||
+                    FindChaserPrefab() == null)
+                {
+                    continue;
+                }
+            }
 
-            // Do not exceed the remaining enemy budget.
-            if (encounter.members.Length > remainingBudget)
-                continue;
-
-            available.Add(encounter);
+            available.Add(prefab);
         }
 
         return available;
     }
 
-
-    private SpawnEncounter SelectWeightedEncounter(
-        List<SpawnEncounter> available)
+    private bool IsLeader(GameObject prefab)
     {
-        float totalWeight = 0f;
-
-        foreach (SpawnEncounter encounter in available)
-        {
-            totalWeight += encounter.spawnWeight;
-        }
-
-        if (totalWeight <= 0f)
-            return null;
-
-        // Encounters with larger weights have a greater chance.
-        float randomWeight = Random.Range(0f, totalWeight);
-
-        foreach (SpawnEncounter encounter in available)
-        {
-            randomWeight -= encounter.spawnWeight;
-
-            if (randomWeight <= 0f)
-                return encounter;
-        }
-
-        return available[available.Count - 1];
+        return prefab.GetComponent<ChaserLeaderEnemy>()
+            != null;
     }
 
-
-    private bool IsValidEncounter(SpawnEncounter encounter)
+    private GameObject FindChaserPrefab()
     {
-        if (encounter == null ||
-            encounter.members == null ||
-            encounter.members.Length == 0)
+        foreach (GameObject prefab in enemyPrefabs)
         {
-            return false;
-        }
+            if (prefab == null)
+                continue;
 
-        foreach (SpawnMember member in encounter.members)
-        {
-            if (member == null || member.prefab == null)
-                return false;
-        }
-
-        if (encounter.linkChaserFormation)
-        {
-            int leaderCount = 0;
-            int followerCount = 0;
-
-            foreach (SpawnMember member in encounter.members)
+            if (prefab.GetComponent<ChaserEnemy>() != null &&
+                !IsLeader(prefab))
             {
-                if (member.prefab.GetComponent<ChaserLeaderEnemy>() != null)
-                {
-                    leaderCount++;
-                }
-                else if (member.prefab.GetComponent<ChaserEnemy>() != null)
-                {
-                    followerCount++;
-                }
+                return prefab;
             }
-
-            // A linked formation requires exactly one leader.
-            if (leaderCount != 1 || followerCount == 0)
-                return false;
         }
 
-        return true;
+        return null;
     }
 
 
     // =========================================================
-    // SPAWN ENCOUNTER
+    // INDIVIDUAL ENEMY SPAWNING
     // =========================================================
 
-    private bool TrySpawnEncounter(
-        SpawnEncounter encounter,
+    private int TrySpawnEnemy(
+        GameObject prefab,
+        int remainingBudget,
         List<Vector2> existingPositions)
     {
-        for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
+        if (IsLeader(prefab))
         {
-            Vector2 groupCenter = GetRandomPointInSpawnArea();
-
-            List<Vector2> memberPositions =
-                new List<Vector2>();
-
-            bool validGroup = true;
-
-            foreach (SpawnMember member in encounter.members)
-            {
-                Vector2 candidate = groupCenter + member.offset;
-
-                if (!IsValidSpawnPosition(
-                    candidate,
-                    member.clearanceRadius,
-                    existingPositions))
-                {
-                    validGroup = false;
-                    break;
-                }
-
-                memberPositions.Add(candidate);
-            }
-
-            // Reject the entire group if any member cannot spawn.
-            if (!validGroup)
-                continue;
-
-            // Ensure members of this group aren't overlapping.
-            if (!HasValidGroupSpacing(encounter, memberPositions))
-                continue;
-
-            SpawnMembers(
-                encounter,
-                memberPositions,
+            return TrySpawnFormation(
+                prefab,
+                remainingBudget,
                 existingPositions
             );
-
-            return true;
         }
 
-        return false;
-    }
-
-
-    private void SpawnMembers(
-        SpawnEncounter encounter,
-        List<Vector2> memberPositions,
-        List<Vector2> existingPositions)
-    {
-        List<GameObject> spawnedObjects =
-            new List<GameObject>();
-
-        for (int i = 0; i < encounter.members.Length; i++)
+        for (int attempt = 0;
+             attempt < maxSpawnAttempts;
+             attempt++)
         {
-            GameObject enemy = Instantiate(
-                encounter.members[i].prefab,
-                memberPositions[i],
+            Vector2 position =
+                GetRandomPointInSpawnArea();
+
+            if (!IsValidSpawnPosition(
+                position,
+                existingPositions))
+            {
+                continue;
+            }
+
+            Instantiate(
+                prefab,
+                position,
                 Quaternion.identity,
                 enemyParent
             );
 
-            spawnedObjects.Add(enemy);
-            existingPositions.Add(memberPositions[i]);
+            existingPositions.Add(position);
+
+            return 1;
         }
 
-        if (encounter.linkChaserFormation)
-        {
-            LinkFormation(encounter, spawnedObjects);
-        }
+        return 0;
     }
 
 
     // =========================================================
-    // FORMATION LINKING
+    // AUTOMATIC CHASER FORMATIONS
     // =========================================================
 
-    private void LinkFormation(
-        SpawnEncounter encounter,
-        List<GameObject> spawnedObjects)
+    private int TrySpawnFormation(
+        GameObject leaderPrefab,
+        int remainingBudget,
+        List<Vector2> existingPositions)
     {
-        ChaserLeaderEnemy leader = null;
-        int leaderIndex = -1;
+        GameObject chaserPrefab = FindChaserPrefab();
 
-        // Find the leader inside this particular encounter.
-        for (int i = 0; i < spawnedObjects.Count; i++)
+        if (chaserPrefab == null)
+            return 0;
+
+        int followerCount = Mathf.Min(
+            followersPerLeader,
+            remainingBudget - 1
+        );
+
+        if (followerCount <= 0)
+            return 0;
+
+        List<Vector2> offsets =
+            GenerateFormationOffsets(followerCount);
+
+        for (int attempt = 0;
+             attempt < maxSpawnAttempts;
+             attempt++)
         {
-            leader = spawnedObjects[i]
-                .GetComponent<ChaserLeaderEnemy>();
+            Vector2 center =
+                GetRandomPointInSpawnArea();
 
-            if (leader != null)
+            List<Vector2> positions =
+                new List<Vector2>();
+
+            bool validFormation = true;
+
+            foreach (Vector2 offset in offsets)
             {
-                leaderIndex = i;
-                break;
+                Vector2 candidate = center + offset;
+
+                if (!IsValidSpawnPosition(
+                    candidate,
+                    existingPositions))
+                {
+                    validFormation = false;
+                    break;
+                }
+
+                if (!HasEnoughSpacing(
+                    candidate,
+                    positions))
+                {
+                    validFormation = false;
+                    break;
+                }
+
+                positions.Add(candidate);
             }
-        }
 
-        if (leader == null)
-            return;
-
-        leader.BeginSpawnedFormation();
-
-        // Assign each Chaser its exact position relative to the leader.
-        for (int i = 0; i < spawnedObjects.Count; i++)
-        {
-            if (i == leaderIndex)
+            if (!validFormation)
                 continue;
 
-            ChaserEnemy follower = spawnedObjects[i]
-                .GetComponent<ChaserEnemy>();
-
-            if (follower == null || follower is ChaserLeaderEnemy)
-                continue;
-
-            Vector2 formationOffset =
-                encounter.members[i].offset -
-                encounter.members[leaderIndex].offset;
-
-            leader.AddSpawnedFollower(
-                follower,
-                formationOffset
+            // Spawn the formation leader.
+            GameObject leaderObject = Instantiate(
+                leaderPrefab,
+                positions[0],
+                Quaternion.identity,
+                enemyParent
             );
+
+            ChaserLeaderEnemy leader =
+                leaderObject.GetComponent<ChaserLeaderEnemy>();
+
+            leader.BeginSpawnedFormation();
+
+            existingPositions.Add(positions[0]);
+
+            // Spawn and assign the followers.
+            for (int i = 1; i < positions.Count; i++)
+            {
+                GameObject followerObject = Instantiate(
+                    chaserPrefab,
+                    positions[i],
+                    Quaternion.identity,
+                    enemyParent
+                );
+
+                ChaserEnemy follower =
+                    followerObject.GetComponent<ChaserEnemy>();
+
+                leader.AddSpawnedFollower(
+                    follower,
+                    offsets[i]
+                );
+
+                existingPositions.Add(positions[i]);
+            }
+
+            return positions.Count;
         }
+
+        return 0;
+    }
+
+    private List<Vector2> GenerateFormationOffsets(
+        int followerCount)
+    {
+        List<Vector2> offsets =
+            new List<Vector2>();
+
+        // Leader occupies the centre.
+        offsets.Add(Vector2.zero);
+
+        float spacing = Mathf.Max(
+            formationSpacing,
+            minimumEnemySpacing,
+            enemyClearanceRadius * 2f
+        );
+
+        for (int i = 0; i < followerCount; i++)
+        {
+            float side = i % 2 == 0 ? -1f : 1f;
+
+            int row = (i / 2) + 1;
+
+            Vector2 offset = new Vector2(
+                side * spacing * row,
+                -spacing * row
+            );
+
+            offsets.Add(offset);
+        }
+
+        return offsets;
+    }
+
+
+    // =========================================================
+    // OPTIONAL MANUAL SPAWNING
+    // =========================================================
+
+    public bool SpawnGroup(string prefabName)
+    {
+        if (!CanSpawn())
+            return false;
+
+        List<Vector2> existingPositions =
+            GetExistingEnemyPositions();
+
+        int remainingBudget = Mathf.Max(
+            0,
+            maxActiveEnemies - existingPositions.Count
+        );
+
+        if (remainingBudget == 0)
+            return false;
+
+        Physics2D.SyncTransforms();
+
+        foreach (GameObject prefab in enemyPrefabs)
+        {
+            if (prefab == null ||
+                prefab.name != prefabName ||
+                prefab.GetComponent<BaseEnemy>() == null)
+            {
+                continue;
+            }
+
+            return TrySpawnEnemy(
+                prefab,
+                remainingBudget,
+                existingPositions
+            ) > 0;
+        }
+
+        Debug.LogWarning(
+            $"Enemy prefab '{prefabName}' was not found."
+        );
+
+        return false;
     }
 
 
@@ -425,22 +418,25 @@ public class SpawnManager : MonoBehaviour
 
     private bool IsValidSpawnPosition(
         Vector2 position,
-        float radius,
         List<Vector2> existingPositions)
     {
-        if (!IsInsideSpawnArea(position, radius))
+        if (!IsInsideSpawnArea(position))
             return false;
 
-        if (IsInsideCameraView(position, radius))
+        if (IsInsideCameraView(position))
             return false;
 
-        if (!HasEnoughSpacing(position, existingPositions))
+        if (!HasEnoughSpacing(
+            position,
+            existingPositions))
+        {
             return false;
+        }
 
-        // Prevent spawning inside environmental obstacles.
+        // Prevent enemies from spawning inside planets.
         if (Physics2D.OverlapCircle(
             position,
-            radius,
+            enemyClearanceRadius,
             blockingLayers) != null)
         {
             return false;
@@ -449,26 +445,61 @@ public class SpawnManager : MonoBehaviour
         return true;
     }
 
-
-    private bool IsInsideSpawnArea(Vector2 position, float radius)
+    private bool IsInsideSpawnArea(Vector2 position)
     {
-        Vector2 center = spawnAreaCenter.position;
-        Vector2 halfSize = spawnAreaSize * 0.5f;
+        Bounds bounds = GetSpawnBounds();
+
+        float radius = enemyClearanceRadius;
 
         return
-            position.x - radius >= center.x - halfSize.x &&
-            position.x + radius <= center.x + halfSize.x &&
-            position.y - radius >= center.y - halfSize.y &&
-            position.y + radius <= center.y + halfSize.y;
+            position.x - radius >= bounds.min.x &&
+            position.x + radius <= bounds.max.x &&
+            position.y - radius >= bounds.min.y &&
+            position.y + radius <= bounds.max.y;
     }
 
-
-    private bool IsInsideCameraView(
-        Vector2 worldPosition,
-        float radius)
+    private bool IsInsideCameraView(Vector2 position)
     {
+        Vector3 cameraPosition =
+            gameplayCamera.transform.position;
+
+        Vector2 nearestPosition = position;
+
+        // Account for world wrapping.
+        if (ToroidalWorld.TryGetBounds(out Bounds bounds))
+        {
+            float width = bounds.size.x;
+            float height = bounds.size.y;
+
+            if (width > 0f)
+            {
+                nearestPosition.x =
+                    cameraPosition.x +
+                    Mathf.Repeat(
+                        position.x -
+                        cameraPosition.x +
+                        width * 0.5f,
+                        width
+                    ) - width * 0.5f;
+            }
+
+            if (height > 0f)
+            {
+                nearestPosition.y =
+                    cameraPosition.y +
+                    Mathf.Repeat(
+                        position.y -
+                        cameraPosition.y +
+                        height * 0.5f,
+                        height
+                    ) - height * 0.5f;
+            }
+        }
+
         Vector3 viewportPosition =
-            gameplayCamera.WorldToViewportPoint(worldPosition);
+            gameplayCamera.WorldToViewportPoint(
+                nearestPosition
+            );
 
         float cameraHeight =
             gameplayCamera.orthographicSize * 2f;
@@ -476,12 +507,13 @@ public class SpawnManager : MonoBehaviour
         float cameraWidth =
             cameraHeight * gameplayCamera.aspect;
 
-        // Account for enemy size, not just its centre.
         float horizontalPadding =
-            offscreenPadding + radius / cameraWidth;
+            offscreenPadding +
+            enemyClearanceRadius / cameraWidth;
 
         float verticalPadding =
-            offscreenPadding + radius / cameraHeight;
+            offscreenPadding +
+            enemyClearanceRadius / cameraHeight;
 
         return
             viewportPosition.z > 0f &&
@@ -491,46 +523,62 @@ public class SpawnManager : MonoBehaviour
             viewportPosition.y <= 1f + verticalPadding;
     }
 
-
     private bool HasEnoughSpacing(
         Vector2 candidate,
         List<Vector2> existingPositions)
     {
+        float requiredSpacing = Mathf.Max(
+            minimumEnemySpacing,
+            enemyClearanceRadius * 2f
+        );
+
         foreach (Vector2 position in existingPositions)
         {
-            if (Vector2.Distance(candidate, position) <
-                minimumEnemySpacing)
-            {
+            float distance = ToroidalWorld.Distance(
+                candidate,
+                position
+            );
+
+            if (distance < requiredSpacing)
                 return false;
-            }
         }
 
         return true;
     }
 
 
-    private bool HasValidGroupSpacing(
-        SpawnEncounter encounter,
-        List<Vector2> positions)
+    // =========================================================
+    // WORLD BOUNDS
+    // =========================================================
+
+    private Bounds GetSpawnBounds()
     {
-        for (int i = 0; i < positions.Count; i++)
-        {
-            for (int j = i + 1; j < positions.Count; j++)
-            {
-                float requiredDistance =
-                    encounter.members[i].clearanceRadius +
-                    encounter.members[j].clearanceRadius;
+        // Automatically match the playable world.
+        if (ToroidalWorld.TryGetBounds(out Bounds bounds))
+            return bounds;
 
-                if (Vector2.Distance(
-                    positions[i],
-                    positions[j]) < requiredDistance)
-                {
-                    return false;
-                }
-            }
-        }
+        Vector3 center = spawnAreaCenter != null
+            ? spawnAreaCenter.position
+            : transform.position;
 
-        return true;
+        return new Bounds(
+            center,
+            new Vector3(
+                spawnAreaSize.x,
+                spawnAreaSize.y,
+                0f
+            )
+        );
+    }
+
+    private Vector2 GetRandomPointInSpawnArea()
+    {
+        Bounds bounds = GetSpawnBounds();
+
+        return new Vector2(
+            Random.Range(bounds.min.x, bounds.max.x),
+            Random.Range(bounds.min.y, bounds.max.y)
+        );
     }
 
 
@@ -538,33 +586,15 @@ public class SpawnManager : MonoBehaviour
     // HELPERS
     // =========================================================
 
-    private Vector2 GetRandomPointInSpawnArea()
-    {
-        Vector2 center = spawnAreaCenter.position;
-        Vector2 halfSize = spawnAreaSize * 0.5f;
-
-        return new Vector2(
-            Random.Range(
-                center.x - halfSize.x,
-                center.x + halfSize.x
-            ),
-            Random.Range(
-                center.y - halfSize.y,
-                center.y + halfSize.y
-            )
-        );
-    }
-
-
     private List<Vector2> GetExistingEnemyPositions()
     {
-        List<Vector2> positions = new List<Vector2>();
-
-        if (enemyParent == null)
-            return positions;
+        List<Vector2> positions =
+            new List<Vector2>();
 
         BaseEnemy[] enemies =
-            enemyParent.GetComponentsInChildren<BaseEnemy>();
+            FindObjectsByType<BaseEnemy>(
+                FindObjectsSortMode.None
+            );
 
         foreach (BaseEnemy enemy in enemies)
         {
@@ -574,29 +604,26 @@ public class SpawnManager : MonoBehaviour
         return positions;
     }
 
-
     private bool CanSpawn()
     {
-        if (!activated)
+        if (!activated || !isActiveAndEnabled)
             return false;
 
         if (gameplayCamera == null)
             gameplayCamera = Camera.main;
 
-        if (spawnAreaCenter == null)
-            spawnAreaCenter = transform;
-
         if (gameplayCamera == null ||
             !gameplayCamera.orthographic)
         {
             Debug.LogWarning(
-                "SpawnManager requires an orthographic gameplay camera."
+                "SpawnManager requires an orthographic camera."
             );
 
             return false;
         }
 
-        return encounters != null && encounters.Length > 0;
+        return enemyPrefabs != null &&
+               enemyPrefabs.Length > 0;
     }
 
 
@@ -606,19 +633,13 @@ public class SpawnManager : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Vector3 center = spawnAreaCenter != null
-            ? spawnAreaCenter.position
-            : transform.position;
+        Bounds bounds = GetSpawnBounds();
 
         Gizmos.color = Color.yellow;
 
         Gizmos.DrawWireCube(
-            center,
-            new Vector3(
-                spawnAreaSize.x,
-                spawnAreaSize.y,
-                0f
-            )
+            bounds.center,
+            bounds.size
         );
     }
 }

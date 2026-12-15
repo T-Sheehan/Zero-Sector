@@ -261,11 +261,6 @@ public class PlayerController : MonoBehaviour
         if (moveInput.sqrMagnitude <= 0.001f)
             return;
 
-
-        /*
-         * Player input controls THRUST,
-         * not velocity.
-         */
         Vector2 thrust =
             moveInput.normalized *
             thrustForce;
@@ -289,8 +284,7 @@ public class PlayerController : MonoBehaviour
 
 
     /*
-     * Used by planets, gravity wells, explosions,
-     * tractor beams, etc.
+     * Used by planets, gravity wells
      */
     public void AddExternalForce(
         Vector2 force)
@@ -315,25 +309,19 @@ public class PlayerController : MonoBehaviour
 
         /*
          * Impulse:
-         *
          * J = Δp
-         *
          * Δv = J / m
          */
+
         velocity +=
             impulse /
             safeMass;
 
-
-        /*
-         * Even impulses respect our gameplay speed limit.
-         */
         velocity =
             Vector2.ClampMagnitude(
                 velocity,
                 maxSpeed
             );
-
 
         UpdateMomentum();
     }
@@ -343,94 +331,61 @@ public class PlayerController : MonoBehaviour
     // PHYSICS INTEGRATION
     // ============================================================
 
-    private void IntegratePhysics(
-        float deltaTime)
+    private void IntegratePhysics(float deltaTime)
     {
-        float safeMass =
-            Mathf.Max(
-                mass,
-                0.001f
-            );
+        float safeMass = Mathf.Max(mass, 0.001f);
 
-
-        // --------------------------------------------------------
+        // ============================================================
         // ACCELERATION
-        // --------------------------------------------------------
-        //
-        // F = ma
-        //
+        // ============================================================
         // a = F / m
-        // --------------------------------------------------------
 
-        acceleration =
-            netForce /
-            safeMass;
+        acceleration = netForce / safeMass;
 
+        acceleration = Vector2.ClampMagnitude(
+            acceleration,
+            maxAcceleration
+        );
 
-        /*
-         * Safety/gameplay acceleration limit.
-         *
-         * This is especially important once several forces
-         * can affect the ship simultaneously.
-         */
-        acceleration =
-            Vector2.ClampMagnitude(
-                acceleration,
-                maxAcceleration
-            );
-
-
-        // --------------------------------------------------------
+        // ============================================================
         // VELOCITY
-        // --------------------------------------------------------
-        //
-        // v(new) = v(old) + aΔt
-        // --------------------------------------------------------
+        // ============================================================
+        // v(new) = v(old) + a * dt
 
-        velocity +=
-            acceleration *
-            deltaTime;
+        velocity += acceleration * deltaTime;
 
+        velocity = Vector2.ClampMagnitude(
+            velocity,
+            maxSpeed
+        );
 
-        /*
-         * Maximum ship speed.
-         *
-         * The ship still has inertia and momentum,
-         * but thrust cannot accelerate it forever.
-         */
-        velocity =
-            Vector2.ClampMagnitude(
-                velocity,
-                maxSpeed
-            );
+        // ============================================================
+        // NEBULA DRAG
+        // ============================================================
+        // v(new) = v(old) * e^(-k * dt)
 
+        velocity = NebulaZone.ApplyDrag(
+            rb.position,
+            velocity,
+            deltaTime
+        );
 
-        // --------------------------------------------------------
+        // ============================================================
         // MOMENTUM
-        // --------------------------------------------------------
-        //
+        // ============================================================
         // p = mv
-        // --------------------------------------------------------
 
         UpdateMomentum();
 
-
-        // --------------------------------------------------------
+        // ============================================================
         // POSITION
-        // --------------------------------------------------------
-        //
-        // x(new) = x(old) + vΔt
-        // --------------------------------------------------------
+        // ============================================================
+        // x(new) = x(old) + v * dt
 
         Vector2 newPosition =
-            rb.position +
-            velocity *
-            deltaTime;
+            rb.position + velocity * deltaTime;
 
-
-        rb.MovePosition(
-            newPosition
-        );
+        rb.MovePosition(newPosition);
     }
 
 

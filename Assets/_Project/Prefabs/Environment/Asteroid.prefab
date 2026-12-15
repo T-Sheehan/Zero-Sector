@@ -139,10 +139,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c71198db209545f4cb5241e0f14666db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravityWell2D
-  gravityConstant: 1
-  planetMass: 100
-  gravityRadius: 36
-  minimumDistance: 15
+  gravityConstant: 10
+  planetMass: 150
+  gravityRadius: 18
+  minimumDistance: 10
   drawGravityRadius: 1
 --- !u!58 &843334241739262223
 CircleCollider2D:

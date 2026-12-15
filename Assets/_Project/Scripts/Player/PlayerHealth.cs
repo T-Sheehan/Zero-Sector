@@ -1,15 +1,20 @@
 /* Stores all health logic for the player */
 
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerStats))]
 public class PlayerHealth : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private PlayerHealthUI healthUI;
+
     private PlayerStats stats;
     private int currentHealth;
+    private bool isDead;
 
     public int CurrentHealth => currentHealth;
+    public int MaxHealth => stats.MaxHealth;
+    public bool IsDead => isDead;
 
     private void Awake()
     {
@@ -17,12 +22,22 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = stats.MaxHealth;
     }
 
+    private void Start()
+    {
+        UpdateHealthUI();
+    }
+
     public void TakeDamage(int amount)
     {
-        currentHealth -= amount;
-        currentHealth = Mathf.Max(currentHealth, 0); // Never let current health fall below 0
+        if (isDead || amount <= 0)
+            return;
 
-        Debug.Log("Player took " + amount + " damage! Current HP = " + currentHealth);
+        currentHealth -= amount;
+
+        // Never let health fall below zero.
+        currentHealth = Mathf.Max(currentHealth, 0);
+
+        UpdateHealthUI();
 
         if (currentHealth <= 0)
         {
@@ -32,13 +47,45 @@ public class PlayerHealth : MonoBehaviour
 
     public void Heal(int amount)
     {
+        if (isDead || amount <= 0)
+            return;
+
         currentHealth += amount;
-        currentHealth = Mathf.Min(currentHealth, stats.MaxHealth); // Never let current health rise above MaxHealth
+
+        // Never let health exceed maximum health.
+        currentHealth = Mathf.Min(
+            currentHealth,
+            stats.MaxHealth
+        );
+
+        UpdateHealthUI();
+    }
+
+    private void UpdateHealthUI()
+    {
+        if (healthUI != null)
+        {
+            healthUI.SetHealth(
+                currentHealth,
+                stats.MaxHealth
+            );
+        }
     }
 
     private void Die()
     {
+        if (isDead)
+            return;
+
+        isDead = true;
+
         Debug.Log("Player died!");
+
+        if (SectorRunManager.Instance != null)
+        {
+            SectorRunManager.Instance.PlayerDied();
+        }
+
         Destroy(gameObject);
     }
 }
