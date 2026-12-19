@@ -63,6 +63,24 @@ public class TwoBoneIK2D : MonoBehaviour
         return upperArmLength + lowerArmLength;
     }
 
+    public float GetReachDistance(float normalizedReach)
+    {
+        if (!Initialize())
+            return 0f;
+
+        float minimumReach =
+            Mathf.Abs(upperArmLength - lowerArmLength);
+
+        float maximumReach =
+            upperArmLength + lowerArmLength;
+
+        return Mathf.Lerp(
+            minimumReach + 0.0001f,
+            maximumReach - 0.0001f,
+            Mathf.Clamp01(normalizedReach)
+        );
+    }
+
     public void Solve(Vector2 targetPosition)
     {
         if (!Initialize())

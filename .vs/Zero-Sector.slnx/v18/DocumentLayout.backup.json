@@ -3,24 +3,40 @@
   "WorkspaceRootPath": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\AITestNavigation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\_Project\\Scripts\\AITestNavigation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\ui\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\ui\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\destroyafterparticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\destroyafterparticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\systems\\spawnmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\systems\\spawnmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\enemies\\baseenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\enemies\\baseenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\player\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\player\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\core\\nebulazone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\core\\nebulazone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\systems\\sectorrunmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\systems\\sectorrunmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\ui\\pausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\ui\\pausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\ui\\scoreui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\ui\\scoreui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\systems\\scoremanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\systems\\scoremanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\player\\playerhealth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\player\\playerhealth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\thomas\\personal\\projects\\bosconian shooter\\zero-sector\\zero-sector\\assets\\_project\\scripts\\core\\planetenemyimpact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\_project\\scripts\\core\\planetenemyimpact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,68 +46,133 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "DestroyAfterParticle.cs",
-              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\DestroyAfterParticle.cs",
-              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\DestroyAfterParticle.cs",
-              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\DestroyAfterParticle.cs",
-              "RelativeToolTip": "Assets\\_Project\\Scripts\\DestroyAfterParticle.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAswCwAAAABAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "MainMenu.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\UI\\MainMenu.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\UI\\MainMenu.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\UI\\MainMenu.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\UI\\MainMenu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T16:49:58.192Z"
+              "WhenOpened": "2026-12-15T16:24:35.2Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SpawnManager.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Systems\\SpawnManager.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Systems\\SpawnManager.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Systems\\SpawnManager.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\Systems\\SpawnManager.cs",
+              "ViewState": "AgIAAGECAAAAAAAAAAAswIQCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T16:19:23.287Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "BaseEnemy.cs",
-              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Enemies\\BaseEnemy.cs",
-              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Enemies\\BaseEnemy.cs",
-              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Enemies\\BaseEnemy.cs",
-              "RelativeToolTip": "Assets\\_Project\\Scripts\\Enemies\\BaseEnemy.cs",
-              "ViewState": "AgIAANEAAABQ3SObq7onwNsAAAAjAAAAAAAAAA==",
+              "Title": "PlayerController.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Player\\PlayerController.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Player\\PlayerController.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Player\\PlayerController.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\Player\\PlayerController.cs",
+              "ViewState": "AgIAAPMAAAAgWmQ73y8gwJABAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T15:27:06.909Z"
+              "WhenOpened": "2026-12-15T16:16:20.321Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
+              "Title": "PauseMenu.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\UI\\PauseMenu.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\UI\\PauseMenu.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\UI\\PauseMenu.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\UI\\PauseMenu.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAswF4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T16:02:02.424Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "ScoreUI.cs",
               "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\UI\\ScoreUI.cs",
               "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\UI\\ScoreUI.cs",
               "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\UI\\ScoreUI.cs",
               "RelativeToolTip": "Assets\\_Project\\Scripts\\UI\\ScoreUI.cs",
-              "ViewState": "AgIAADUAAAAAAAAAAAAswFIAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAswEoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T15:26:49.252Z"
+              "WhenOpened": "2026-12-15T15:47:00.179Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PlayerHealth.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Player\\PlayerHealth.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Player\\PlayerHealth.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Player\\PlayerHealth.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\Player\\PlayerHealth.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAswFoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T15:35:25.497Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NebulaZone.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Core\\NebulaZone.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Core\\NebulaZone.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Core\\NebulaZone.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\Core\\NebulaZone.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAswFoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T15:13:16.49Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PlanetEnemyImpact.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Core\\PlanetEnemyImpact.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Core\\PlanetEnemyImpact.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Core\\PlanetEnemyImpact.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\Core\\PlanetEnemyImpact.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T15:12:03.748Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "ScoreManager.cs",
-              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Systems\\ScoreManager.cs",
-              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Systems\\ScoreManager.cs",
-              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Systems\\ScoreManager.cs",
-              "RelativeToolTip": "Assets\\_Project\\Scripts\\Systems\\ScoreManager.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAswDIAAAABAAAAAAAAAA==",
+              "Title": "SectorRunManager.cs",
+              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Systems\\SectorRunManager.cs",
+              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\Systems\\SectorRunManager.cs",
+              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\Systems\\SectorRunManager.cs",
+              "RelativeToolTip": "Assets\\_Project\\Scripts\\Systems\\SectorRunManager.cs",
+              "ViewState": "AgIAAG8BAAAAAAAAAAAvwI8BAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T15:25:07.516Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AITestNavigation.cs",
-              "DocumentMoniker": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\AITestNavigation.cs",
-              "RelativeDocumentMoniker": "Assets\\_Project\\Scripts\\AITestNavigation.cs",
-              "ToolTip": "C:\\Thomas\\Personal\\Projects\\Bosconian Shooter\\Zero-Sector\\Zero-Sector\\Assets\\_Project\\Scripts\\AITestNavigation.cs",
-              "RelativeToolTip": "Assets\\_Project\\Scripts\\AITestNavigation.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAswDEAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T18:21:47.373Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T15:02:55.379Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

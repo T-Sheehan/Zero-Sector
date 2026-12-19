@@ -11,84 +11,94 @@ public class ChaserLeaderEnemy : ChaserEnemy
     private Vector2[] formationOffsets =
     {
         new Vector2(-0.4f, -0.5f),
-        new Vector2( 0.4f, -0.5f),
-
-        new Vector2(-0.8f, -1.0f),
-        new Vector2( 0.8f, -1.0f)
+        new Vector2(0.4f, -0.5f),
+        new Vector2(-0.8f, -1f),
+        new Vector2(0.8f, -1f)
     };
 
-    private readonly List<ChaserEnemy> followers =
-        new List<ChaserEnemy>();
+    private struct FormationMember
+    {
+        public ChaserEnemy follower;
+        public Vector2 offset;
 
-    private readonly List<Vector2> assignedOffsets =
-        new List<Vector2>();
+        public FormationMember(
+            ChaserEnemy follower,
+            Vector2 offset)
+        {
+            this.follower = follower;
+            this.offset = offset;
+        }
+    }
+
+    private readonly List<FormationMember> followers =
+        new List<FormationMember>();
 
     private bool formationAssignedBySpawner;
-
 
     protected override void Start()
     {
         base.Start();
 
-        // Only recruit nearby enemies if no formation was assigned.
         if (!formationAssignedBySpawner)
-        {
             RecruitNearbyChasers();
-        }
     }
-
-
-    // =========================================================
-    // SPAWNED FORMATIONS
-    // =========================================================
 
     public void BeginSpawnedFormation()
     {
         formationAssignedBySpawner = true;
     }
 
-
     public void AddSpawnedFollower(
         ChaserEnemy follower,
         Vector2 localOffset)
     {
+        TryAddFollower(follower, localOffset);
+    }
+
+    private bool TryAddFollower(
+        ChaserEnemy follower,
+        Vector2 offset)
+    {
         if (follower == null ||
             follower == this ||
             follower is ChaserLeaderEnemy ||
-            followers.Contains(follower) ||
             follower.IsInFormation)
         {
-            return;
+            return false;
         }
 
-        follower.JoinFormation(this, localOffset);
+        foreach (FormationMember member in followers)
+        {
+            if (member.follower == follower)
+                return false;
+        }
 
-        followers.Add(follower);
-        assignedOffsets.Add(localOffset);
+        follower.JoinFormation(this, offset);
+
+        followers.Add(
+            new FormationMember(follower, offset)
+        );
+
+        return true;
     }
-
-
-    // =========================================================
-    // AUTOMATIC RECRUITMENT
-    // =========================================================
 
     private void RecruitNearbyChasers()
     {
+        if (formationOffsets == null)
+            return;
+
         Collider2D[] nearbyColliders =
             Physics2D.OverlapCircleAll(
                 transform.position,
                 recruitmentRadius
             );
 
-        if (formationOffsets == null)
-            return;
-
-        int slotIndex = 0;
+        int slot = 0;
 
         foreach (Collider2D collider in nearbyColliders)
         {
             if (followers.Count >= maxFollowers ||
-                slotIndex >= formationOffsets.Length)
+                slot >= formationOffsets.Length)
             {
                 break;
             }
@@ -96,56 +106,27 @@ public class ChaserLeaderEnemy : ChaserEnemy
             ChaserEnemy chaser =
                 collider.GetComponentInParent<ChaserEnemy>();
 
-            if (chaser == null ||
-                chaser == this ||
-                chaser is ChaserLeaderEnemy ||
-                chaser.IsInFormation)
-            {
-                continue;
-            }
-
-            chaser.JoinFormation(
-                this,
-                formationOffsets[slotIndex]
-            );
-
-            followers.Add(chaser);
-            assignedOffsets.Add(formationOffsets[slotIndex]);
-
-            slotIndex++;
+            if (TryAddFollower(chaser, formationOffsets[slot]))
+                slot++;
         }
     }
-
-
-    // =========================================================
-    // DEATH
-    // =========================================================
 
     protected override void Die()
     {
-        Vector2 leaderPosition = transform.position;
-
-        // Release every surviving member of the formation.
-        foreach (ChaserEnemy follower in followers)
+        foreach (FormationMember member in followers)
         {
-            if (follower == null)
-                continue;
-
-            follower.OnFormationLeaderDestroyed(
-                leaderPosition
-            );
+            if (member.follower != null)
+            {
+                member.follower.OnFormationLeaderDestroyed(
+                    transform.position
+                );
+            }
         }
 
         followers.Clear();
-        assignedOffsets.Clear();
 
         base.Die();
     }
-
-
-    // =========================================================
-    // DEBUG
-    // =========================================================
 
     private void OnDrawGizmosSelected()
     {
@@ -160,27 +141,25 @@ public class ChaserLeaderEnemy : ChaserEnemy
 
         if (Application.isPlaying)
         {
-            foreach (Vector2 offset in assignedOffsets)
+            foreach (FormationMember member in followers)
             {
-                DrawFormationSlot(offset);
+                if (member.follower != null)
+                    DrawFormationSlot(member.offset);
             }
         }
         else if (formationOffsets != null)
         {
             foreach (Vector2 offset in formationOffsets)
-            {
                 DrawFormationSlot(offset);
-            }
         }
     }
 
-
     private void DrawFormationSlot(Vector2 offset)
     {
-        Vector3 position =
+        Gizmos.DrawWireSphere(
             transform.position +
-            transform.TransformDirection(offset);
-
-        Gizmos.DrawWireSphere(position, 0.1f);
+            transform.TransformDirection(offset),
+            0.1f
+        );
     }
 }

@@ -277,7 +277,8 @@ public class WorldGhostRenderer : MonoBehaviour
 
     private void HideGhost(int index)
     {
-        if (ghosts[index] != null)
+        if (ghosts[index] != null &&
+            ghosts[index].root != null)
         {
             ghosts[index].root.SetActive(false);
         }

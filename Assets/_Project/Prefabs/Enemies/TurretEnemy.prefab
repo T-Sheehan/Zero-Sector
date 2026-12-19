@@ -269,13 +269,39 @@ MonoBehaviour:
   firePoint: {fileID: 5617212975535404674}
   enemyProjectilePrefab: {fileID: 7766484662224009109, guid: b102b630c7a67824e9a7d03e37217ffd, type: 3}
   projectileParent: {fileID: 0}
-  detectionRadius: 20
+  detectionRadius: 30
   scanSpeed: 45
   armTurnSpeed: 180
   barrelTurnSpeed: 240
   reachChangeSpeed: 2
+  minimumTrackingDistance: 1
+  maximumTrackingDistance: 6
+  reachCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   idleReach: 0.5
-  minimumAttackReach: 0.55
+  minimumAttackReach: 0.25
   maximumAttackReach: 0.95
   fireCooldown: 1.5
   aimTolerance: 5

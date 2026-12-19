@@ -1,15 +1,14 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
-public class SentinelEnemy : BaseEnemy
+public class SentinelEnemy : MovingEnemy
 {
     public enum SentinelState
     {
         Patrol,
-        Approach,
-        Orbit,
-        Retreat,
+        Pursuit,
+        CombatManeuver,
+        Evade,
         Disengage
     }
 
@@ -18,146 +17,127 @@ public class SentinelEnemy : BaseEnemy
     {
         public Transform pivot;
         public Transform firePoint;
-
     }
-
 
     [Header("State Machine")]
     [SerializeField] private SentinelState currentState;
 
     [Header("Detection")]
     [SerializeField] private float detectionRadius = 10f;
-    [SerializeField] private float loseTargetRadius = 14f;
 
-    [Header("Distance Management")]
+    [Header("Engagement Zone")]
+    [SerializeField] private float minimumDistance = 3.5f;
     [SerializeField] private float preferredDistance = 5f;
-    [SerializeField] private float minimumDistance = 2.5f;
-    [SerializeField] private float orbitTolerance = 0.75f;
+    [SerializeField] private float maximumDistance = 6.5f;
+    [SerializeField] private float distanceTolerance = 0.5f;
     [SerializeField] private float radialCorrectionStrength = 2f;
-    [SerializeField] private float arrivalDistance = 2f;
 
     [Header("Movement")]
-    [SerializeField] private float approachSpeed = 3f;
-    [SerializeField] private float orbitSpeed = 2.5f;
-    [SerializeField] private float retreatSpeed = 4f;
+    [SerializeField] private float pursuitSpeed = 7f;
+    [SerializeField] private float combatSpeed = 3.5f;
+    [SerializeField] private float retreatSpeed = 6f;
 
-    [Header("Flight Physics")]
-    [SerializeField] private float maximumSpeed = 5f;
-    [SerializeField] private float maximumThrust = 12f;
-    [SerializeField] private float maximumAcceleration = 15f;
-    [SerializeField] private float velocityResponseTime = 0.4f;
-    [SerializeField] private float hullTurnSpeed = 150f;
-    [SerializeField] private float spriteRotationOffset = 90f;
+    [Header("Combat Maneuvers")]
+    [SerializeField] private float minimumManeuverDuration = 1.5f;
+    [SerializeField] private float maximumManeuverDuration = 3f;
+    [SerializeField] private float movementPredictionTime = 1f;
+    [SerializeField] private float maneuverAngle = 35f;
 
     [Range(0f, 1f)]
-    [SerializeField] private float targetVelocityInfluence = 0.5f;
+    [SerializeField] private float targetVelocityInfluence = 0.85f;
+
+    [Header("Flight Physics")]
+    [SerializeField] private float maximumSpeed = 8f;
+    [SerializeField] private float maximumThrust = 16f;
+    [SerializeField] private float maximumAcceleration = 18f;
+    [SerializeField] private float velocityResponseTime = 0.3f;
+    [SerializeField] private float hullTurnSpeed = 180f;
+    [SerializeField] private float spriteRotationOffset = 90f;
 
     [Header("Patrol")]
     [SerializeField] private float patrolRadius = 3f;
     [SerializeField] private float patrolSpeed = 1.5f;
     [SerializeField] private int patrolWaypointCount = 6;
     [SerializeField] private float waypointTolerance = 0.3f;
+    [SerializeField] private float arrivalDistance = 2f;
 
     [Header("Weapons")]
-    [SerializeField]
-    private GunMount[] gunMounts =
-        new GunMount[2];
-
+    [SerializeField] private GunMount[] gunMounts = new GunMount[2];
     [SerializeField] private Projectile enemyProjectilePrefab;
     [SerializeField] private Transform projectileParent;
-
-    [SerializeField] private float gunTurnSpeed = 240f;
+    [SerializeField] private float gunTurnSpeed = 300f;
     [SerializeField] private float firingInterval = 0.5f;
-    [SerializeField] private float weaponRange = 7f;
+    [SerializeField] private float weaponRange = 8f;
     [SerializeField] private float aimTolerance = 8f;
     [SerializeField] private float maximumPredictionTime = 1.5f;
     [SerializeField] private bool fireWhileRetreating = true;
 
     [Header("Disengagement")]
-    [Range(0f, 1f)]
-    [SerializeField] private float disengageHealthFraction = 0.3f;
+    [Range(0.05f, 1f)]
+    [SerializeField] private float disengageDamageFraction = 0.25f;
 
-    [SerializeField] private float disengageDuration = 2f;
-
-
-    // PHYSICS STATE
-
-    private Vector2 flightVelocity;
-    private Vector2 flightAcceleration;
-    private Vector2 flightMomentum;
+    [SerializeField] private float disengageDuration = 2.5f;
+    [SerializeField] private float disengageCooldown = 5f;
 
     private Vector2 desiredVelocity;
-
-    private float hullAngle;
-
-
-    // AI STATE
-
-    private float stateTimer;
-    private float fireTimer;
-    private float targetSearchTimer;
-
     private Vector2 homePosition;
     private Vector2 patrolWaypoint;
+    private Vector2 predictedPosition;
+
+    private float hullAngle;
+    private float stateTimer;
+    private float fireTimer;
+    private float maneuverTimer;
+    private float disengageCooldownTimer;
+
+    private float previousHealth;
+    private float accumulatedDamage;
+    private float currentManeuverAngle;
+
+    private bool hasDetectedPlayer;
 
     private int waypointIndex;
-    private int orbitDirection;
+    private int maneuverDirection;
     private int nextGunIndex;
-
-    private bool hasDisengaged;
-
-    private PlayerController playerController;
-    private Transform cachedTarget;
-
-
-    // =========================================================
-    // INITIALIZATION
-    // =========================================================
 
     protected override void Start()
     {
         base.Start();
 
-        rb.bodyType = RigidbodyType2D.Kinematic;
-        rb.gravityScale = 0f;
-        rb.useFullKinematicContacts = true;
+        InitializeFlight(Vector2.right * patrolSpeed);
 
         homePosition = rb.position;
-
-        orbitDirection = UnityEngine.Random.value > 0.5f
-            ? 1
-            : -1;
-
         currentState = SentinelState.Patrol;
 
-        flightVelocity = Vector2.right * patrolSpeed;
-        desiredVelocity = flightVelocity;
+        desiredVelocity = CurrentVelocity;
+        hullAngle = EnemyMath2D.AngleFromDirection(CurrentVelocity);
 
-        hullAngle = AngleFromDirection(flightVelocity);
+        previousHealth = currentHealth;
 
         UpdatePatrolWaypoint();
-
+        ChooseManeuver();
     }
 
-
-    // =========================================================
     // STATE MACHINE
-    // =========================================================
 
     protected override void HandleBehaviour()
     {
         float dt = Time.deltaTime;
 
         stateTimer += dt;
+        fireTimer = Mathf.Max(0f, fireTimer - dt);
 
-        fireTimer = Mathf.Max(
+        disengageCooldownTimer = Mathf.Max(
             0f,
-            fireTimer - dt
+            disengageCooldownTimer - dt
         );
+
+        UpdateDamageTracking();
 
         if (target == null)
         {
-            FindPlayer();
+            hasDetectedPlayer = false;
+            RefreshTarget();
         }
 
         UpdateState();
@@ -168,41 +148,43 @@ public class SentinelEnemy : BaseEnemy
                 HandlePatrol();
                 break;
 
-            case SentinelState.Approach:
-                HandleApproach();
+            case SentinelState.Pursuit:
+                HandlePursuit();
                 break;
 
-            case SentinelState.Orbit:
-                HandleOrbit();
+            case SentinelState.CombatManeuver:
+                HandleCombatManeuver(dt);
                 break;
 
-            case SentinelState.Retreat:
-                HandleRetreat();
+            case SentinelState.Evade:
+                HandleEscape(retreatSpeed, 30f);
                 break;
 
             case SentinelState.Disengage:
-                HandleDisengage();
+                HandleEscape(maximumSpeed, 20f);
                 break;
         }
 
         UpdateGuns(dt);
 
+        bool retreating =
+            currentState == SentinelState.Evade ||
+            currentState == SentinelState.Disengage;
+
         bool canFire =
-            currentState == SentinelState.Orbit ||
-            (currentState == SentinelState.Retreat &&
-             fireWhileRetreating);
+            currentState == SentinelState.Pursuit ||
+            currentState == SentinelState.CombatManeuver ||
+            (retreating && fireWhileRetreating);
 
         if (canFire && fireTimer <= 0f)
-        {
             TryFire();
-        }
     }
-
 
     private void UpdateState()
     {
         if (target == null)
         {
+            hasDetectedPlayer = false;
             ChangeState(SentinelState.Patrol);
             return;
         }
@@ -212,66 +194,58 @@ public class SentinelEnemy : BaseEnemy
             target.position
         );
 
-        if (currentState == SentinelState.Patrol &&
-            distance > detectionRadius)
+        if (!hasDetectedPlayer)
         {
-            return;
+            if (distance > detectionRadius)
+            {
+                ChangeState(SentinelState.Patrol);
+                return;
+            }
+
+            hasDetectedPlayer = true;
         }
 
-        if (distance > loseTargetRadius)
+        if (currentState == SentinelState.Disengage)
         {
-            ChangeState(SentinelState.Patrol);
-            return;
+            if (stateTimer < disengageDuration)
+                return;
+
+            accumulatedDamage = 0f;
+            disengageCooldownTimer = disengageCooldown;
+
+            ChangeState(SentinelState.Pursuit);
         }
 
-        // Remain disengaged until the timer expires.
-        if (currentState == SentinelState.Disengage &&
-            stateTimer < disengageDuration)
+        if (disengageCooldownTimer <= 0f &&
+            accumulatedDamage >= maxHealth * disengageDamageFraction)
         {
-            return;
-        }
-
-        // Disengage once when critically damaged.
-        if (!hasDisengaged &&
-            currentHealth < maxHealth &&
-            currentHealth <= maxHealth *
-            disengageHealthFraction)
-        {
-            hasDisengaged = true;
-
             ChangeState(SentinelState.Disengage);
             return;
         }
 
-        // Hysteresis prevents rapid switching
-        // between retreat and orbit states.
-        if (currentState == SentinelState.Retreat &&
-            distance < preferredDistance - orbitTolerance)
+        if (currentState == SentinelState.Evade &&
+            distance < minimumDistance + distanceTolerance)
         {
             return;
         }
 
         if (distance < minimumDistance)
         {
-            ChangeState(SentinelState.Retreat);
-        }
-        else if (currentState == SentinelState.Orbit &&
-                 distance <= preferredDistance +
-                 orbitTolerance * 2f)
-        {
+            ChangeState(SentinelState.Evade);
             return;
         }
-        else if (distance > preferredDistance +
-                 orbitTolerance)
-        {
-            ChangeState(SentinelState.Approach);
-        }
-        else
-        {
-            ChangeState(SentinelState.Orbit);
-        }
-    }
 
+        float pursuitThreshold =
+            currentState == SentinelState.CombatManeuver
+                ? maximumDistance + distanceTolerance
+                : maximumDistance;
+
+        ChangeState(
+            distance > pursuitThreshold
+                ? SentinelState.Pursuit
+                : SentinelState.CombatManeuver
+        );
+    }
 
     private void ChangeState(SentinelState newState)
     {
@@ -280,478 +254,316 @@ public class SentinelEnemy : BaseEnemy
 
         currentState = newState;
         stateTimer = 0f;
+
+        if (newState == SentinelState.CombatManeuver)
+            ChooseManeuver();
     }
 
+    private void UpdateDamageTracking()
+    {
+        float damageTaken = Mathf.Max(
+            0f,
+            previousHealth - currentHealth
+        );
 
-    // =========================================================
+        if (hasDetectedPlayer &&
+            currentState != SentinelState.Disengage)
+        {
+            accumulatedDamage += damageTaken;
+        }
+
+        previousHealth = currentHealth;
+    }
+
     // PATROL
-    // =========================================================
 
     private void UpdatePatrolWaypoint()
     {
-        int count = Mathf.Max(
-            3,
-            patrolWaypointCount
-        );
-
-        float angle =
-            waypointIndex * Mathf.PI * 2f / count;
-
-        Vector2 offset = new Vector2(
-            Mathf.Cos(angle),
-            Mathf.Sin(angle)
-        ) * patrolRadius;
+        float angle = waypointIndex * 360f /
+            Mathf.Max(3, patrolWaypointCount);
 
         patrolWaypoint = ToroidalWorld.WrapPosition(
-            homePosition + offset
+            homePosition +
+            EnemyMath2D.DirectionFromAngle(angle) * patrolRadius
         );
     }
 
-
     private void HandlePatrol()
     {
-        Vector2 direction =
-            ToroidalWorld.GetShortestDelta(
-                rb.position,
-                patrolWaypoint
-            );
+        Vector2 direction = ToroidalWorld.GetShortestDelta(
+            rb.position,
+            patrolWaypoint
+        );
 
         if (direction.magnitude <= waypointTolerance)
         {
-            waypointIndex++;
-
-            waypointIndex %= Mathf.Max(
-                3,
-                patrolWaypointCount
-            );
+            waypointIndex =
+                (waypointIndex + 1) %
+                Mathf.Max(3, patrolWaypointCount);
 
             UpdatePatrolWaypoint();
 
-            direction =
-                ToroidalWorld.GetShortestDelta(
-                    rb.position,
-                    patrolWaypoint
-                );
+            direction = ToroidalWorld.GetShortestDelta(
+                rb.position,
+                patrolWaypoint
+            );
         }
 
-        // Arrive at the current patrol waypoint.
         float speed = patrolSpeed * Mathf.Clamp01(
             direction.magnitude /
             Mathf.Max(arrivalDistance, 0.001f)
         );
 
-        desiredVelocity =
-            direction.normalized * speed;
+        desiredVelocity = direction.normalized * speed;
     }
 
+    // PURSUIT
 
-    // =========================================================
-    // APPROACH - ARRIVAL STEERING
-    // =========================================================
-
-    private void HandleApproach()
+    private void HandlePursuit()
     {
-        Vector2 toPlayer =
-            ToroidalWorld.GetShortestDelta(
-                rb.position,
-                target.position
-            );
+        Vector2 toPlayer = ToroidalWorld.GetShortestDelta(
+            rb.position,
+            target.position
+        );
 
         float distance = toPlayer.magnitude;
 
-        // Slow down when approaching the preferred
-        // combat distance instead of the player directly.
-        float distanceError = Mathf.Max(
-            0f,
-            distance - preferredDistance
+        float predictionTime = Mathf.Min(
+            distance / Mathf.Max(pursuitSpeed, 0.001f),
+            movementPredictionTime
         );
 
-        float speed = approachSpeed * Mathf.Clamp01(
-            distanceError /
+        Vector2 predictedOffset =
+            toPlayer + GetTargetVelocity() * predictionTime;
+
+        predictedPosition = ToroidalWorld.WrapPosition(
+            rb.position + predictedOffset
+        );
+
+        float urgency = Mathf.Clamp01(
+            Mathf.Max(0f, distance - preferredDistance) /
             Mathf.Max(arrivalDistance, 0.001f)
         );
 
+        float speed = Mathf.Lerp(
+            combatSpeed,
+            pursuitSpeed,
+            urgency
+        );
+
         desiredVelocity =
-            toPlayer.normalized * speed +
-            GetPlayerVelocity() *
-            targetVelocityInfluence;
+            predictedOffset.normalized * speed;
     }
 
+    // COMBAT MANEUVERS
 
-    // =========================================================
-    // ORBIT STEERING
-    // =========================================================
-
-    private void HandleOrbit()
+    private void ChooseManeuver()
     {
-        Vector2 toPlayer =
-            ToroidalWorld.GetShortestDelta(
-                rb.position,
-                target.position
-            );
+        maneuverDirection =
+            UnityEngine.Random.value > 0.5f ? 1 : -1;
+
+        currentManeuverAngle = UnityEngine.Random.Range(
+            -maneuverAngle,
+            maneuverAngle
+        );
+
+        maneuverTimer = UnityEngine.Random.Range(
+            minimumManeuverDuration,
+            maximumManeuverDuration
+        );
+    }
+
+    private void HandleCombatManeuver(float dt)
+    {
+        maneuverTimer -= dt;
+
+        if (maneuverTimer <= 0f)
+            ChooseManeuver();
+
+        Vector2 toPlayer = ToroidalWorld.GetShortestDelta(
+            rb.position,
+            target.position
+        );
 
         float distance = toPlayer.magnitude;
+        Vector2 towardPlayer = toPlayer.normalized;
 
-        Vector2 awayFromPlayer =
-            -toPlayer.normalized;
-
-        if (awayFromPlayer.sqrMagnitude < 0.001f)
+        if (towardPlayer.sqrMagnitude < 0.001f)
         {
-            awayFromPlayer = Vector2.right;
+            towardPlayer =
+                EnemyMath2D.DirectionFromAngle(hullAngle);
         }
 
-        // Rotate the radial direction by 90 degrees.
-        // This produces movement around the player.
         Vector2 tangent = new Vector2(
-            -awayFromPlayer.y,
-            awayFromPlayer.x
-        ) * orbitDirection;
+            -towardPlayer.y,
+            towardPlayer.x
+        ) * maneuverDirection;
 
-        // Positive correction moves away.
-        // Negative correction moves closer.
-        float radialCorrection =
-            (preferredDistance - distance) *
-            radialCorrectionStrength;
+        Vector2 maneuverVelocity = EnemyMath2D.Rotate(
+            tangent,
+            currentManeuverAngle
+        ) * combatSpeed;
+
+        float radialCorrection = 0f;
+
+        if (distance > maximumDistance)
+        {
+            radialCorrection =
+                -(distance - maximumDistance) *
+                radialCorrectionStrength;
+        }
+        else if (distance < minimumDistance)
+        {
+            radialCorrection =
+                (minimumDistance - distance) *
+                radialCorrectionStrength;
+        }
 
         radialCorrection = Mathf.Clamp(
             radialCorrection,
-            -approachSpeed,
+            -pursuitSpeed,
             retreatSpeed
         );
 
-        Vector2 radialVelocity =
-            awayFromPlayer * radialCorrection;
+        Vector2 trackingVelocity =
+            GetTargetVelocity() * targetVelocityInfluence -
+            towardPlayer * radialCorrection;
 
-        Vector2 tangentialVelocity =
-            tangent * orbitSpeed;
+        trackingVelocity = Vector2.ClampMagnitude(
+            trackingVelocity,
+            maximumSpeed
+        );
 
-        // Combine circular movement, distance correction
-        // and partial matching of the player's velocity.
+        float availableSpeed = Mathf.Max(
+            0f,
+            maximumSpeed - trackingVelocity.magnitude
+        );
+
         desiredVelocity =
-            tangentialVelocity +
-            radialVelocity +
-            GetPlayerVelocity() *
-            targetVelocityInfluence;
-    }
-
-
-    // =========================================================
-    // RETREAT - FLEE STEERING
-    // =========================================================
-
-    private void HandleRetreat()
-    {
-        Vector2 awayFromPlayer =
-            -ToroidalWorld.GetShortestDelta(
-                rb.position,
-                target.position
-            ).normalized;
-
-        if (awayFromPlayer.sqrMagnitude < 0.001f)
-        {
-            awayFromPlayer = DirectionFromAngle(
-                hullAngle
+            trackingVelocity +
+            Vector2.ClampMagnitude(
+                maneuverVelocity,
+                availableSpeed
             );
-        }
-
-        desiredVelocity =
-            awayFromPlayer * retreatSpeed;
     }
 
+    // EVASION AND DISENGAGEMENT
 
-    // =========================================================
-    // DISENGAGE
-    // =========================================================
-
-    private void HandleDisengage()
+    private void HandleEscape(float speed, float angle)
     {
-        Vector2 awayFromPlayer =
-            -ToroidalWorld.GetShortestDelta(
-                rb.position,
-                target.position
-            ).normalized;
+        Vector2 away = -ToroidalWorld.GetShortestDelta(
+            rb.position,
+            target.position
+        ).normalized;
 
-        if (awayFromPlayer.sqrMagnitude < 0.001f)
-        {
-            awayFromPlayer = DirectionFromAngle(
-                hullAngle
-            );
-        }
+        if (away.sqrMagnitude < 0.001f)
+            away = EnemyMath2D.DirectionFromAngle(hullAngle);
 
-        // Use maximum speed to temporarily
-        // escape the current engagement.
-        desiredVelocity =
-            awayFromPlayer * maximumSpeed;
+        desiredVelocity = EnemyMath2D.Rotate(
+            away,
+            angle * maneuverDirection
+        ) * speed;
     }
 
-
-    // =========================================================
-    // NEWTONIAN MOVEMENT
-    // =========================================================
+    // MOVEMENT
 
     protected override void FixedUpdate()
     {
-        float dt = Time.fixedDeltaTime;
-
-        float safeMass = Mathf.Max(
-            GetMass(),
-            0.001f
-        );
-
-        desiredVelocity = Vector2.ClampMagnitude(
+        MoveFlightByResponseTime(
             desiredVelocity,
-            maximumSpeed
+            maximumSpeed,
+            maximumThrust,
+            maximumAcceleration,
+            velocityResponseTime
         );
 
-        // Calculate the difference between the
-        // desired and current velocity.
-        Vector2 velocityError =
-            desiredVelocity - flightVelocity;
-
-        // Convert steering into a physical thrust force.
-        Vector2 thrustForce =
-            velocityError * safeMass /
-            Mathf.Max(velocityResponseTime, 0.001f);
-
-        thrustForce = Vector2.ClampMagnitude(
-            thrustForce,
-            maximumThrust
-        );
-
-        // Inherited gravitational and environmental forces.
-        Vector2 externalForce =
-            ConsumeExternalForces();
-
-        Vector2 netForce =
-            thrustForce + externalForce;
-
-
-        // Newton's second law: F = ma
-        flightAcceleration =
-            netForce / safeMass;
-
-        flightAcceleration = Vector2.ClampMagnitude(
-            flightAcceleration,
-            maximumAcceleration
-        );
-
-
-        // Velocity integration: v = v + a * dt
-        flightVelocity +=
-            flightAcceleration * dt;
-
-        flightVelocity = Vector2.ClampMagnitude(
-            flightVelocity,
-            maximumSpeed
-        );
-
-
-        // Momentum: p = mv
-        flightMomentum =
-            flightVelocity * safeMass;
-
-
-        // Position integration: x = x + v * dt
-        rb.MovePosition(
-            rb.position + flightVelocity * dt
-        );
-
-        UpdateHullRotation(dt);
+        if (visual != null)
+        {
+            TurnFlightVisual(
+                ref hullAngle,
+                hullTurnSpeed,
+                spriteRotationOffset
+            );
+        }
     }
 
+    // WEAPON TRACKING
 
-    // =========================================================
-    // HULL ROTATION
-    // =========================================================
-
-    private void UpdateHullRotation(float dt)
+    private Vector2 PredictAimDirection(Vector2 origin)
     {
-        if (visual == null ||
-            flightVelocity.sqrMagnitude < 0.001f)
+        if (target == null)
+            return EnemyMath2D.DirectionFromAngle(hullAngle);
+
+        if (enemyProjectilePrefab == null)
         {
-            return;
+            return ToroidalWorld.GetShortestDelta(
+                origin,
+                target.position
+            );
         }
 
-        float desiredAngle =
-            AngleFromDirection(flightVelocity);
-
-        hullAngle = Mathf.MoveTowardsAngle(
-            hullAngle,
-            desiredAngle,
-            hullTurnSpeed * dt
-        );
-
-        visual.rotation = Quaternion.Euler(
-            0f,
-            0f,
-            hullAngle + spriteRotationOffset
+        return EnemyMath2D.PredictInterceptOffset(
+            origin,
+            target.position,
+            GetTargetVelocity(),
+            enemyProjectilePrefab.GetLaunchSpeed(),
+            maximumPredictionTime
         );
     }
 
-
-    // =========================================================
-    // INDEPENDENT GUN ROTATION
-    // =========================================================
+    private bool IsValidGun(GunMount gun)
+    {
+        return gun != null &&
+            gun.pivot != null &&
+            gun.firePoint != null;
+    }
 
     private void UpdateGuns(float dt)
     {
+        if (gunMounts == null)
+            return;
+
         foreach (GunMount gun in gunMounts)
         {
-            if (gun == null ||
-                gun.pivot == null ||
-                gun.firePoint == null)
-            {
-                continue;
-            }
-
-            Vector2 desiredDirection =
-                DirectionFromAngle(hullAngle);
-
-            if (target != null &&
-                currentState != SentinelState.Patrol)
-            {
-                desiredDirection =
-                    PredictAimDirection(
-                        gun.firePoint.position
-                    );
-            }
-
-            if (desiredDirection.sqrMagnitude < 0.001f)
+            if (!IsValidGun(gun))
                 continue;
 
-            // Determine where the cannon is actually facing.
-            Vector2 currentDirection =
-                gun.firePoint.right;
+            Vector2 direction =
+                target != null && hasDetectedPlayer
+                    ? PredictAimDirection(gun.firePoint.position)
+                    : EnemyMath2D.DirectionFromAngle(hullAngle);
 
-            // Calculate the rotation required to aim.
-            float angleDifference = Vector2.SignedAngle(
-                currentDirection,
-                desiredDirection
-            );
+            if (direction.sqrMagnitude < 0.001f)
+                continue;
 
-            // Limit rotation by the gun's turning speed.
-            float rotation = Mathf.Clamp(
-                angleDifference,
-                -gunTurnSpeed * dt,
-                gunTurnSpeed * dt
+            float angle = Vector2.SignedAngle(
+                gun.firePoint.right,
+                direction
             );
 
             gun.pivot.Rotate(
                 0f,
                 0f,
-                rotation,
+                Mathf.Clamp(
+                    angle,
+                    -gunTurnSpeed * dt,
+                    gunTurnSpeed * dt
+                ),
                 Space.World
             );
         }
     }
 
-
-    // =========================================================
-    // PREDICTIVE AIMING
-    // =========================================================
-
-    private Vector2 PredictAimDirection(Vector2 origin)
-    {
-        if (target == null)
-            return DirectionFromAngle(hullAngle);
-
-        Vector2 relativePosition =
-            ToroidalWorld.GetShortestDelta(
-                origin,
-                target.position
-            );
-
-        if (enemyProjectilePrefab == null)
-            return relativePosition;
-
-        Vector2 playerVelocity =
-            GetPlayerVelocity();
-
-        float projectileSpeed = Mathf.Max(
-            enemyProjectilePrefab.GetLaunchSpeed(),
-            0.001f
-        );
-
-        // Solve the interception equation.
-        float a =
-            Vector2.Dot(
-                playerVelocity,
-                playerVelocity
-            ) - projectileSpeed * projectileSpeed;
-
-        float b = 2f * Vector2.Dot(
-            relativePosition,
-            playerVelocity
-        );
-
-        float c = relativePosition.sqrMagnitude;
-
-        float interceptTime = 0f;
-
-        if (Mathf.Abs(a) < 0.0001f)
-        {
-            if (Mathf.Abs(b) > 0.0001f)
-            {
-                interceptTime = Mathf.Max(
-                    0f,
-                    -c / b
-                );
-            }
-        }
-        else
-        {
-            float discriminant =
-                b * b - 4f * a * c;
-
-            if (discriminant >= 0f)
-            {
-                float root =
-                    Mathf.Sqrt(discriminant);
-
-                float t1 = (-b - root) / (2f * a);
-                float t2 = (-b + root) / (2f * a);
-
-                if (t1 > 0f && t2 > 0f)
-                {
-                    interceptTime = Mathf.Min(t1, t2);
-                }
-                else if (t1 > 0f)
-                {
-                    interceptTime = t1;
-                }
-                else if (t2 > 0f)
-                {
-                    interceptTime = t2;
-                }
-            }
-        }
-
-        interceptTime = Mathf.Clamp(
-            interceptTime,
-            0f,
-            maximumPredictionTime
-        );
-
-        // Aim towards the predicted future position.
-        return relativePosition +
-            playerVelocity * interceptTime;
-    }
-
-
-    // =========================================================
-    // WEAPONS
-    // =========================================================
-
     private void TryFire()
     {
         if (target == null ||
             enemyProjectilePrefab == null ||
+            gunMounts == null ||
             gunMounts.Length == 0)
         {
             return;
         }
 
-        // Alternate between available guns.
         for (int i = 0; i < gunMounts.Length; i++)
         {
             int index =
@@ -759,175 +571,86 @@ public class SentinelEnemy : BaseEnemy
 
             GunMount gun = gunMounts[index];
 
-            if (gun == null ||
-                gun.pivot == null ||
-                gun.firePoint == null)
+            if (!IsValidGun(gun))
+                continue;
+
+            if (ToroidalWorld.Distance(
+                    gun.firePoint.position,
+                    target.position
+                ) > weaponRange)
             {
                 continue;
             }
 
-            float distance = ToroidalWorld.Distance(
-                gun.firePoint.position,
-                target.position
-            );
-
-            if (distance > weaponRange)
+            if (!EnemyWeapons2D.IsAligned(
+                    gun.firePoint.right,
+                    PredictAimDirection(gun.firePoint.position),
+                    aimTolerance))
+            {
                 continue;
+            }
 
-            Vector2 predictedDirection =
-                PredictAimDirection(
-                    gun.firePoint.position
-                );
+            if (EnemyWeapons2D.TryFire(
+                    enemyProjectilePrefab,
+                    gun.firePoint,
+                    gun.firePoint.right,
+                    gun.firePoint.rotation,
+                    projectileParent))
+            {
+                nextGunIndex =
+                    (index + 1) % gunMounts.Length;
 
-            if (predictedDirection.sqrMagnitude < 0.001f)
-                continue;
-
-            float angleDifference = Vector2.Angle(
-                gun.firePoint.right,
-                predictedDirection
-            );
-
-            // Fire only when accurately aimed.
-            if (angleDifference > aimTolerance)
-                continue;
-
-            Projectile projectile = Instantiate(
-                enemyProjectilePrefab,
-                gun.firePoint.position,
-                gun.firePoint.rotation,
-                projectileParent
-            );
-
-            projectile.Initialize(
-                gun.firePoint.right,
-                Projectile.Faction.Enemy
-            );
-
-            nextGunIndex =
-                (index + 1) % gunMounts.Length;
-
-            fireTimer = firingInterval;
-
-            // Fire one gun per interval.
-            return;
+                fireTimer = firingInterval;
+                return;
+            }
         }
     }
 
-
-    // =========================================================
-    // PLAYER REFERENCES
-    // =========================================================
-
-    private void FindPlayer()
-    {
-        targetSearchTimer -= Time.deltaTime;
-
-        if (targetSearchTimer > 0f)
-            return;
-
-        targetSearchTimer = 0.5f;
-
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
-
-        if (playerObject != null)
-        {
-            target = playerObject.transform;
-        }
-    }
-
-
-    private Vector2 GetPlayerVelocity()
-    {
-        if (target == null)
-            return Vector2.zero;
-
-        if (cachedTarget != target ||
-            playerController == null)
-        {
-            cachedTarget = target;
-
-            playerController =
-                target.GetComponentInParent<PlayerController>();
-        }
-
-        return playerController != null
-            ? playerController.GetVelocity()
-            : Vector2.zero;
-    }
-
-
-    // =========================================================
-    // VECTOR HELPERS
-    // =========================================================
-
-    private float AngleFromDirection(Vector2 direction)
-    {
-        return Mathf.Atan2(
-            direction.y,
-            direction.x
-        ) * Mathf.Rad2Deg;
-    }
-
-
-    private Vector2 DirectionFromAngle(float angle)
-    {
-        float radians = angle * Mathf.Deg2Rad;
-
-        return new Vector2(
-            Mathf.Cos(radians),
-            Mathf.Sin(radians)
-        );
-    }
-
-
-    // =========================================================
-    // PHYSICS DATA
-    // =========================================================
-
-    public Vector2 CurrentVelocity => flightVelocity;
-
-    public Vector2 CurrentAcceleration => flightAcceleration;
-
-    public Vector2 CurrentMomentum => flightMomentum;
-
-
-    // =========================================================
     // DEBUGGING
-    // =========================================================
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.yellow;
-
-        Gizmos.DrawWireSphere(
-            transform.position,
-            detectionRadius
-        );
-
-        Gizmos.color = Color.green;
-
-        Gizmos.DrawWireSphere(
-            transform.position,
-            preferredDistance
-        );
-
-        Gizmos.color = Color.red;
-
-        Gizmos.DrawWireSphere(
-            transform.position,
-            minimumDistance
-        );
-
-        if (Application.isPlaying &&
-            currentState == SentinelState.Patrol)
+        if (!Application.isPlaying || !hasDetectedPlayer)
         {
-            Gizmos.color = Color.cyan;
-
+            Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(
-                patrolWaypoint,
-                0.15f
+                transform.position,
+                detectionRadius
             );
         }
+
+        if (!Application.isPlaying)
+            return;
+
+        if (hasDetectedPlayer && target != null)
+        {
+            Vector2 localTarget =
+                (Vector2)transform.position +
+                ToroidalWorld.GetShortestDelta(
+                    transform.position,
+                    target.position
+                );
+
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(localTarget, minimumDistance);
+
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(localTarget, preferredDistance);
+
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(localTarget, maximumDistance);
+        }
+
+        Gizmos.color = IsAvoidingHazard ? Color.red : Color.blue;
+        Gizmos.DrawRay(transform.position, CurrentVelocity);
+
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawRay(transform.position, desiredVelocity);
+
+        if (currentState == SentinelState.Pursuit)
+            DrawWrappedPoint(predictedPosition, Color.cyan);
+
+        if (currentState == SentinelState.Patrol)
+            DrawWrappedPoint(patrolWaypoint, Color.white);
     }
 }
