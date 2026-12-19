@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 843334241739262223}
   - component: {fileID: 8178217047310688488}
   - component: {fileID: 8286183064930052055}
+  - component: {fileID: 8753533280224327502}
   m_Layer: 0
   m_Name: Asteroid
   m_TagString: Untagged
@@ -140,9 +141,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravityWell2D
   gravityConstant: 10
-  planetMass: 150
-  gravityRadius: 18
-  minimumDistance: 10
+  planetMass: 25
+  gravityRadius: 25
+  minimumDistance: 12
   drawGravityRadius: 1
 --- !u!58 &843334241739262223
 CircleCollider2D:
@@ -207,3 +208,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldGhostRenderer
   gameplayCamera: {fileID: 0}
   visibilityPadding: 0.2
+--- !u!114 &8753533280224327502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5955354507724631108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2af8b8da0eaf9c843854f4a6881e755c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityNavigationHazard
+  gravityWell: {fileID: 3387255230385908615}
+  collisionRadius: 1
+  avoidanceRadius: 5
+  avoidEntireGravityWell: 1

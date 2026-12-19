@@ -4,30 +4,31 @@ using UnityEngine;
 public class PlanetHazard2D : MonoBehaviour
 {
     [Header("Damage")]
-    [Tooltip("Set very high if touching the planet should instantly kill the player.")]
+    [Tooltip("Damage dealt to players and enemies on contact.")]
     [SerializeField] private int collisionDamage = 999999;
-
 
     private void Awake()
     {
-        Collider2D planetCollider =
-            GetComponent<Collider2D>();
-
-        planetCollider.isTrigger = true;
+        GetComponent<Collider2D>().isTrigger = true;
     }
-
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         PlayerHealth playerHealth =
             other.GetComponentInParent<PlayerHealth>();
 
-        if (playerHealth == null)
+        if (playerHealth != null)
+        {
+            playerHealth.TakeDamage(collisionDamage);
             return;
+        }
 
+        BaseEnemy enemy =
+            other.GetComponentInParent<BaseEnemy>();
 
-        playerHealth.TakeDamage(
-            collisionDamage
-        );
+        if (enemy != null)
+        {
+            enemy.TakeDamage(collisionDamage);
+        }
     }
 }

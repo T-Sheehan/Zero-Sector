@@ -562,26 +562,30 @@ MonoBehaviour:
   hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
   currentState: 0
   detectionRadius: 10
-  loseTargetRadius: 14
+  minimumDistance: 3.5
   preferredDistance: 5
-  minimumDistance: 2.5
-  orbitTolerance: 0.75
+  maximumDistance: 6.5
+  distanceTolerance: 0.5
   radialCorrectionStrength: 2
-  arrivalDistance: 2
-  approachSpeed: 3
-  orbitSpeed: 2.5
-  retreatSpeed: 4
-  maximumSpeed: 5
-  maximumThrust: 12
-  maximumAcceleration: 15
-  velocityResponseTime: 0.4
+  pursuitSpeed: 7
+  combatSpeed: 3.5
+  retreatSpeed: 6
+  minimumManeuverDuration: 1.5
+  maximumManeuverDuration: 3
+  movementPredictionTime: 1
+  maneuverAngle: 35
+  targetVelocityInfluence: 0.85
+  maximumSpeed: 8
+  maximumThrust: 16
+  maximumAcceleration: 18
+  velocityResponseTime: 0.3
   hullTurnSpeed: 150
   spriteRotationOffset: 90
-  targetVelocityInfluence: 0.5
   patrolRadius: 3
   patrolSpeed: 1.5
   patrolWaypointCount: 6
   waypointTolerance: 0.3
+  arrivalDistance: 2
   gunMounts:
   - pivot: {fileID: 1041912264241817196}
     firePoint: {fileID: 8562393055807734126}
@@ -589,14 +593,15 @@ MonoBehaviour:
     firePoint: {fileID: 6097236857771787696}
   enemyProjectilePrefab: {fileID: 7766484662224009109, guid: b102b630c7a67824e9a7d03e37217ffd, type: 3}
   projectileParent: {fileID: 0}
-  gunTurnSpeed: 240
+  gunTurnSpeed: 300
   firingInterval: 0.5
-  weaponRange: 7
+  weaponRange: 8
   aimTolerance: 8
   maximumPredictionTime: 1.5
   fireWhileRetreating: 1
-  disengageHealthFraction: 0.3
-  disengageDuration: 2
+  disengageDamageFraction: 0.25
+  disengageDuration: 2.5
+  disengageCooldown: 5
 --- !u!114 &1371883472778907303
 MonoBehaviour:
   m_ObjectHideFlags: 0
