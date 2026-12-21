@@ -36,6 +36,7 @@ public class PlayerHealth : MonoBehaviour
 
         // Never let health fall below zero.
         currentHealth = Mathf.Max(currentHealth, 0);
+        AudioManager.Instance?.PlayPlayerDamage();
 
         UpdateHealthUI();
 
@@ -79,8 +80,7 @@ public class PlayerHealth : MonoBehaviour
 
         isDead = true;
 
-        Debug.Log("Player died!");
-
+        AudioManager.Instance?.PlayPlayerExplosion();
         if (SectorRunManager.Instance != null)
         {
             SectorRunManager.Instance.PlayerDied();

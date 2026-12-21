@@ -1,0 +1,12 @@
+# ninja log v5
+83	919	8195896265084984	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	96611e58695ae086
+920	1711	8195896271945126	C:/Thomas/Personal/Projects/Bosconian Shooter/Zero-Sector/Zero-Sector/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/45x716c3/obj/arm64-v8a/libswappywrapper.so	5729f68df067f496
+37	2707	8195896282878045	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	97b594c1992825e
+29	2713	8195896282913582	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	d35c425ceb8fc030
+43	2715	8195896282927212	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	8f347c833a07b54c
+62	2723	8195896283126269	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	f00448450a113d3c
+18	2747	8195896283367133	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	43034e57b2c4e9ac
+53	2862	8195896284485990	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	3a19862f98d89b0e
+2	2885	8195896284718611	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	e1a2fc65abfa1805
+72	2979	8195896285662867	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	22f6dbee26cb707b
+2980	3123	8195896287131539	C:/Thomas/Personal/Projects/Bosconian Shooter/Zero-Sector/Zero-Sector/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/45x716c3/obj/arm64-v8a/libgame.so	33deff9773b7be2d

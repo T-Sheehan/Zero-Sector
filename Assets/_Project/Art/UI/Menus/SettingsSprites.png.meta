@@ -1,0 +1,894 @@
+fileFormatVersion: 2
+guid: 6680cf9609b59fb408c9b4f58f62930c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1624688722212463931
+    second: Zero Sector pixel UI sprite sheet_0
+  - first:
+      213: -2510121340670120423
+    second: Zero Sector pixel UI sprite sheet_1
+  - first:
+      213: -8038997493256101085
+    second: Zero Sector pixel UI sprite sheet_2
+  - first:
+      213: 3737209104461035845
+    second: Zero Sector pixel UI sprite sheet_3
+  - first:
+      213: 5958241712127875382
+    second: Zero Sector pixel UI sprite sheet_4
+  - first:
+      213: -2653092525191328998
+    second: Zero Sector pixel UI sprite sheet_5
+  - first:
+      213: 2289903252817442037
+    second: Zero Sector pixel UI sprite sheet_6
+  - first:
+      213: 3607269326222233834
+    second: Zero Sector pixel UI sprite sheet_7
+  - first:
+      213: 3537602584024144073
+    second: Zero Sector pixel UI sprite sheet_8
+  - first:
+      213: 3897026178906183035
+    second: Zero Sector pixel UI sprite sheet_9
+  - first:
+      213: 603395288208496545
+    second: Zero Sector pixel UI sprite sheet_10
+  - first:
+      213: 2878705148431779753
+    second: Zero Sector pixel UI sprite sheet_11
+  - first:
+      213: -2468993097844569632
+    second: Zero Sector pixel UI sprite sheet_12
+  - first:
+      213: 5395211111410483354
+    second: Zero Sector pixel UI sprite sheet_13
+  - first:
+      213: -7150817371856442696
+    second: Zero Sector pixel UI sprite sheet_14
+  - first:
+      213: -2037531473172346678
+    second: Zero Sector pixel UI sprite sheet_15
+  - first:
+      213: 6274122113618224326
+    second: Zero Sector pixel UI sprite sheet_16
+  - first:
+      213: 4389831540870593575
+    second: Zero Sector pixel UI sprite sheet_17
+  - first:
+      213: 305741601638188790
+    second: Zero Sector pixel UI sprite sheet_18
+  - first:
+      213: -3791012486562879167
+    second: Zero Sector pixel UI sprite sheet_19
+  - first:
+      213: 9170581696236293159
+    second: Zero Sector pixel UI sprite sheet_20
+  - first:
+      213: -4417990987691474498
+    second: Zero Sector pixel UI sprite sheet_21
+  - first:
+      213: 2975150178048335989
+    second: Zero Sector pixel UI sprite sheet_22
+  - first:
+      213: 2796878865505071088
+    second: Zero Sector pixel UI sprite sheet_23
+  - first:
+      213: 6321151619044141464
+    second: Zero Sector pixel UI sprite sheet_24
+  - first:
+      213: -7183122418478749220
+    second: Zero Sector pixel UI sprite sheet_25
+  - first:
+      213: 4197368684163469584
+    second: Zero Sector pixel UI sprite sheet_26
+  - first:
+      213: 4494393691085370838
+    second: Zero Sector pixel UI sprite sheet_27
+  - first:
+      213: 6583205365137648674
+    second: Zero Sector pixel UI sprite sheet_28
+  - first:
+      213: -6712067503589499874
+    second: Zero Sector pixel UI sprite sheet_29
+  - first:
+      213: -6309806794718000494
+    second: Zero Sector pixel UI sprite sheet_30
+  - first:
+      213: 5354433169668215801
+    second: Zero Sector pixel UI sprite sheet_31
+  - first:
+      213: 5566690092197647821
+    second: Zero Sector pixel UI sprite sheet_32
+  - first:
+      213: 8932142779902098532
+    second: Zero Sector pixel UI sprite sheet_33
+  - first:
+      213: -1344033270872899614
+    second: Zero Sector pixel UI sprite sheet_34
+  - first:
+      213: -5824753325026839891
+    second: Zero Sector pixel UI sprite sheet_35
+  - first:
+      213: 3577542894665878267
+    second: Zero Sector pixel UI sprite sheet_36
+  - first:
+      213: 8358644842408379769
+    second: Zero Sector pixel UI sprite sheet_37
+  - first:
+      213: -1225667329526574684
+    second: Zero Sector pixel UI sprite sheet_38
+  - first:
+      213: -5812404113475663472
+    second: Zero Sector pixel UI sprite sheet_39
+  - first:
+      213: 5976203408178207952
+    second: Zero Sector pixel UI sprite sheet_40
+  - first:
+      213: -5457122991778741504
+    second: Zero Sector pixel UI sprite sheet_41
+  - first:
+      213: 2097009243083073484
+    second: Zero Sector pixel UI sprite sheet_42
+  - first:
+      213: -2772112731334976572
+    second: Zero Sector pixel UI sprite sheet_43
+  - first:
+      213: 3259639442422932574
+    second: Zero Sector pixel UI sprite sheet_44
+  - first:
+      213: -6678888915965846529
+    second: Zero Sector pixel UI sprite sheet_45
+  - first:
+      213: -2848418685146669931
+    second: Zero Sector pixel UI sprite sheet_46
+  - first:
+      213: 5927886965551363009
+    second: Zero Sector pixel UI sprite sheet_47
+  - first:
+      213: 2425528274429107532
+    second: Zero Sector pixel UI sprite sheet_48
+  - first:
+      213: 1239053799464026547
+    second: Zero Sector pixel UI sprite sheet_49
+  - first:
+      213: 6633518719884689090
+    second: Zero Sector pixel UI sprite sheet_50
+  - first:
+      213: -6712707250762506841
+    second: Zero Sector pixel UI sprite sheet_51
+  - first:
+      213: 1397506630083412078
+    second: Zero Sector pixel UI sprite sheet_52
+  - first:
+      213: 3549103462558364548
+    second: Zero Sector pixel UI sprite sheet_53
+  - first:
+      213: -2093947374815335339
+    second: Zero Sector pixel UI sprite sheet_54
+  - first:
+      213: 7161145895811654932
+    second: Zero Sector pixel UI sprite sheet_55
+  - first:
+      213: -6426107916821974547
+    second: Zero Sector pixel UI sprite sheet_56
+  - first:
+      213: 8381431040046197494
+    second: Zero Sector pixel UI sprite sheet_57
+  - first:
+      213: -8201043240786822694
+    second: Zero Sector pixel UI sprite sheet_58
+  - first:
+      213: -727138798818154658
+    second: Zero Sector pixel UI sprite sheet_59
+  - first:
+      213: 2334891476867981571
+    second: Zero Sector pixel UI sprite sheet_60
+  - first:
+      213: -3561110291055695397
+    second: Zero Sector pixel UI sprite sheet_61
+  - first:
+      213: -323100049643159797
+    second: Zero Sector pixel UI sprite sheet_62
+  - first:
+      213: 2109593171234298318
+    second: Zero Sector pixel UI sprite sheet_63
+  - first:
+      213: -6664754495647932914
+    second: Zero Sector pixel UI sprite sheet_64
+  - first:
+      213: 370567509631684002
+    second: Zero Sector pixel UI sprite sheet_65
+  - first:
+      213: -4764366161389736544
+    second: Zero Sector pixel UI sprite sheet_66
+  - first:
+      213: 5064855948492619802
+    second: Zero Sector pixel UI sprite sheet_67
+  - first:
+      213: 7283820635931205145
+    second: Zero Sector pixel UI sprite sheet_68
+  - first:
+      213: -3025811001946469226
+    second: Zero Sector pixel UI sprite sheet_69
+  - first:
+      213: -6723604664006428074
+    second: Zero Sector pixel UI sprite sheet_70
+  - first:
+      213: 370015494958143011
+    second: Zero Sector pixel UI sprite sheet_71
+  - first:
+      213: 6501192372679575738
+    second: Zero Sector pixel UI sprite sheet_72
+  - first:
+      213: -7319478255009284396
+    second: Zero Sector pixel UI sprite sheet_73
+  - first:
+      213: -4564400271260283558
+    second: Zero Sector pixel UI sprite sheet_74
+  - first:
+      213: -5865505123077209697
+    second: Zero Sector pixel UI sprite sheet_75
+  - first:
+      213: -6478033612514801347
+    second: Zero Sector pixel UI sprite sheet_76
+  - first:
+      213: 4037708636314713997
+    second: Zero Sector pixel UI sprite sheet_77
+  - first:
+      213: -2555007609524206081
+    second: Zero Sector pixel UI sprite sheet_78
+  - first:
+      213: -64719800738837774
+    second: Zero Sector pixel UI sprite sheet_79
+  - first:
+      213: -7621122149081469362
+    second: Zero Sector pixel UI sprite sheet_80
+  - first:
+      213: 3149924350105234688
+    second: Zero Sector pixel UI sprite sheet_81
+  - first:
+      213: -4561041593795981767
+    second: Zero Sector pixel UI sprite sheet_82
+  - first:
+      213: -2653228687884839814
+    second: Zero Sector pixel UI sprite sheet_83
+  - first:
+      213: -8483625168661176979
+    second: Zero Sector pixel UI sprite sheet_84
+  - first:
+      213: -8246845760723126048
+    second: Zero Sector pixel UI sprite sheet_85
+  - first:
+      213: -951103733407341928
+    second: Zero Sector pixel UI sprite sheet_86
+  - first:
+      213: 4217388876472570102
+    second: Zero Sector pixel UI sprite sheet_87
+  - first:
+      213: -7345858169275696085
+    second: Zero Sector pixel UI sprite sheet_88
+  - first:
+      213: 6741994578655425625
+    second: Zero Sector pixel UI sprite sheet_89
+  - first:
+      213: -8522793318076517707
+    second: Zero Sector pixel UI sprite sheet_90
+  - first:
+      213: -6845147434505042593
+    second: Zero Sector pixel UI sprite sheet_91
+  - first:
+      213: 2051634562154409713
+    second: Zero Sector pixel UI sprite sheet_92
+  - first:
+      213: 2519764790855156058
+    second: Zero Sector pixel UI sprite sheet_93
+  - first:
+      213: -2954529051894675949
+    second: Zero Sector pixel UI sprite sheet_94
+  - first:
+      213: 8828899344863376085
+    second: Zero Sector pixel UI sprite sheet_95
+  - first:
+      213: 8545827637348509274
+    second: Zero Sector pixel UI sprite sheet_96
+  - first:
+      213: -3452322334179885032
+    second: Zero Sector pixel UI sprite sheet_97
+  - first:
+      213: -3257863451416555001
+    second: Zero Sector pixel UI sprite sheet_98
+  - first:
+      213: 4851912018882354547
+    second: Zero Sector pixel UI sprite sheet_99
+  - first:
+      213: 1369665194973698477
+    second: Zero Sector pixel UI sprite sheet_100
+  - first:
+      213: -8067925156765756713
+    second: Zero Sector pixel UI sprite sheet_101
+  - first:
+      213: 6358458052815530205
+    second: Zero Sector pixel UI sprite sheet_102
+  - first:
+      213: 1669087964395447355
+    second: Zero Sector pixel UI sprite sheet_103
+  - first:
+      213: 3513871553574864572
+    second: Zero Sector pixel UI sprite sheet_104
+  - first:
+      213: -1350449313874074733
+    second: Zero Sector pixel UI sprite sheet_105
+  - first:
+      213: 5626001166735622251
+    second: Zero Sector pixel UI sprite sheet_106
+  - first:
+      213: 8881106056118168966
+    second: Zero Sector pixel UI sprite sheet_107
+  - first:
+      213: 8383468514871498699
+    second: Zero Sector pixel UI sprite sheet_108
+  - first:
+      213: 2527400854979854028
+    second: Zero Sector pixel UI sprite sheet_109
+  - first:
+      213: 836644005416244326
+    second: Zero Sector pixel UI sprite sheet_110
+  - first:
+      213: -2512154382589759523
+    second: Zero Sector pixel UI sprite sheet_111
+  - first:
+      213: -2179494556068160340
+    second: Zero Sector pixel UI sprite sheet_112
+  - first:
+      213: 6136287520871699262
+    second: Zero Sector pixel UI sprite sheet_113
+  - first:
+      213: 5649875921834979540
+    second: Zero Sector pixel UI sprite sheet_114
+  - first:
+      213: -4712727211695341947
+    second: Zero Sector pixel UI sprite sheet_115
+  - first:
+      213: -822056678304719809
+    second: Zero Sector pixel UI sprite sheet_116
+  - first:
+      213: -1010068067811644416
+    second: Zero Sector pixel UI sprite sheet_117
+  - first:
+      213: -288778759384729278
+    second: Zero Sector pixel UI sprite sheet_118
+  - first:
+      213: 3673412525146195568
+    second: Zero Sector pixel UI sprite sheet_119
+  - first:
+      213: -6680602079188061671
+    second: Zero Sector pixel UI sprite sheet_120
+  - first:
+      213: 3244272353195658943
+    second: Zero Sector pixel UI sprite sheet_121
+  - first:
+      213: 4958127518389069882
+    second: Zero Sector pixel UI sprite sheet_122
+  - first:
+      213: 421047142778179641
+    second: Zero Sector pixel UI sprite sheet_123
+  - first:
+      213: -2880877809180521124
+    second: Zero Sector pixel UI sprite sheet_124
+  - first:
+      213: 6481859668661059763
+    second: Zero Sector pixel UI sprite sheet_125
+  - first:
+      213: 82422585004234206
+    second: Zero Sector pixel UI sprite sheet_126
+  - first:
+      213: 6360274668628626945
+    second: Zero Sector pixel UI sprite sheet_127
+  - first:
+      213: -661253615258719914
+    second: Zero Sector pixel UI sprite sheet_128
+  - first:
+      213: -897626070942715903
+    second: Zero Sector pixel UI sprite sheet_129
+  - first:
+      213: -419361597839744164
+    second: Zero Sector pixel UI sprite sheet_130
+  - first:
+      213: 2589803175317151718
+    second: Zero Sector pixel UI sprite sheet_131
+  - first:
+      213: 2348286528464595168
+    second: Zero Sector pixel UI sprite sheet_132
+  - first:
+      213: 3528876097811472394
+    second: Zero Sector pixel UI sprite sheet_133
+  - first:
+      213: -2009105129817843193
+    second: Zero Sector pixel UI sprite sheet_134
+  - first:
+      213: 7879553711455562524
+    second: Zero Sector pixel UI sprite sheet_135
+  - first:
+      213: 119620156508745540
+    second: Zero Sector pixel UI sprite sheet_136
+  - first:
+      213: -1565551216599204457
+    second: Zero Sector pixel UI sprite sheet_137
+  - first:
+      213: -1306355767642488806
+    second: Zero Sector pixel UI sprite sheet_138
+  - first:
+      213: 2781510173702351839
+    second: Zero Sector pixel UI sprite sheet_139
+  - first:
+      213: 7661683216169799661
+    second: Zero Sector pixel UI sprite sheet_140
+  - first:
+      213: 3663179405128846370
+    second: Zero Sector pixel UI sprite sheet_141
+  - first:
+      213: 7506562915617853689
+    second: Zero Sector pixel UI sprite sheet_142
+  - first:
+      213: 391445661997010821
+    second: Zero Sector pixel UI sprite sheet_143
+  - first:
+      213: 7686559381160933911
+    second: Zero Sector pixel UI sprite sheet_144
+  - first:
+      213: -7892925410312001333
+    second: Zero Sector pixel UI sprite sheet_145
+  - first:
+      213: 7242570649226477701
+    second: Zero Sector pixel UI sprite sheet_146
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slider
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 808
+        width: 702
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35ae0ee8cd0c8610800000000000000
+      internalID: 1624688722212463931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SliderFill
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 864
+        width: 649
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91eea3a90f14a2dd0800000000000000
+      internalID: -2510121340670120423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zero Sector pixel UI sprite sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 546
+        width: 192
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ca978766e3c5b50800000000000000
+      internalID: 6583205365137648674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SliderFill2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 621
+        width: 649
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a154c2ce0e8dfee0800000000000000
+      internalID: -1225667329526574684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Toggle_Off
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 298
+        width: 516
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f91cfb6da2a899ea0800000000000000
+      internalID: -5865505123077209697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Toggle_On
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 294
+        width: 519
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39c30360c66916a0800000000000000
+      internalID: -6478033612514801347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AudioIcon
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 30
+        width: 212
+        height: 196
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d5eee4644755340800000000000000
+      internalID: 4851912018882354547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BrightnessIcon
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 30
+        width: 211
+        height: 196
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d21a8cc0d8f80090800000000000000
+      internalID: -8067925156765756713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ea28bf6690c69914c9aa844974f26c33
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AudioIcon: 4851912018882354547
+      BrightnessIcon: -8067925156765756713
+      Slider: 1624688722212463931
+      SliderFill: -2510121340670120423
+      SliderFill2: -1225667329526574684
+      Toggle_Off: -5865505123077209697
+      Toggle_On: -6478033612514801347
+      Zero Sector pixel UI sprite sheet_10: 603395288208496545
+      Zero Sector pixel UI sprite sheet_100: 1369665194973698477
+      Zero Sector pixel UI sprite sheet_102: 6358458052815530205
+      Zero Sector pixel UI sprite sheet_103: 1669087964395447355
+      Zero Sector pixel UI sprite sheet_104: 3513871553574864572
+      Zero Sector pixel UI sprite sheet_105: -1350449313874074733
+      Zero Sector pixel UI sprite sheet_106: 5626001166735622251
+      Zero Sector pixel UI sprite sheet_107: 8881106056118168966
+      Zero Sector pixel UI sprite sheet_108: 8383468514871498699
+      Zero Sector pixel UI sprite sheet_109: 2527400854979854028
+      Zero Sector pixel UI sprite sheet_11: 2878705148431779753
+      Zero Sector pixel UI sprite sheet_110: 836644005416244326
+      Zero Sector pixel UI sprite sheet_111: -2512154382589759523
+      Zero Sector pixel UI sprite sheet_112: -2179494556068160340
+      Zero Sector pixel UI sprite sheet_113: 6136287520871699262
+      Zero Sector pixel UI sprite sheet_114: 5649875921834979540
+      Zero Sector pixel UI sprite sheet_115: -4712727211695341947
+      Zero Sector pixel UI sprite sheet_116: -822056678304719809
+      Zero Sector pixel UI sprite sheet_117: -1010068067811644416
+      Zero Sector pixel UI sprite sheet_118: -288778759384729278
+      Zero Sector pixel UI sprite sheet_119: 3673412525146195568
+      Zero Sector pixel UI sprite sheet_12: -2468993097844569632
+      Zero Sector pixel UI sprite sheet_120: -6680602079188061671
+      Zero Sector pixel UI sprite sheet_121: 3244272353195658943
+      Zero Sector pixel UI sprite sheet_122: 4958127518389069882
+      Zero Sector pixel UI sprite sheet_123: 421047142778179641
+      Zero Sector pixel UI sprite sheet_124: -2880877809180521124
+      Zero Sector pixel UI sprite sheet_125: 6481859668661059763
+      Zero Sector pixel UI sprite sheet_126: 82422585004234206
+      Zero Sector pixel UI sprite sheet_127: 6360274668628626945
+      Zero Sector pixel UI sprite sheet_128: -661253615258719914
+      Zero Sector pixel UI sprite sheet_129: -897626070942715903
+      Zero Sector pixel UI sprite sheet_13: 5395211111410483354
+      Zero Sector pixel UI sprite sheet_130: -419361597839744164
+      Zero Sector pixel UI sprite sheet_131: 2589803175317151718
+      Zero Sector pixel UI sprite sheet_132: 2348286528464595168
+      Zero Sector pixel UI sprite sheet_133: 3528876097811472394
+      Zero Sector pixel UI sprite sheet_134: -2009105129817843193
+      Zero Sector pixel UI sprite sheet_135: 7879553711455562524
+      Zero Sector pixel UI sprite sheet_136: 119620156508745540
+      Zero Sector pixel UI sprite sheet_137: -1565551216599204457
+      Zero Sector pixel UI sprite sheet_138: -1306355767642488806
+      Zero Sector pixel UI sprite sheet_139: 2781510173702351839
+      Zero Sector pixel UI sprite sheet_14: -7150817371856442696
+      Zero Sector pixel UI sprite sheet_140: 7661683216169799661
+      Zero Sector pixel UI sprite sheet_141: 3663179405128846370
+      Zero Sector pixel UI sprite sheet_142: 7506562915617853689
+      Zero Sector pixel UI sprite sheet_143: 391445661997010821
+      Zero Sector pixel UI sprite sheet_144: 7686559381160933911
+      Zero Sector pixel UI sprite sheet_145: -7892925410312001333
+      Zero Sector pixel UI sprite sheet_146: 7242570649226477701
+      Zero Sector pixel UI sprite sheet_15: -2037531473172346678
+      Zero Sector pixel UI sprite sheet_16: 6274122113618224326
+      Zero Sector pixel UI sprite sheet_17: 4389831540870593575
+      Zero Sector pixel UI sprite sheet_18: 305741601638188790
+      Zero Sector pixel UI sprite sheet_19: -3791012486562879167
+      Zero Sector pixel UI sprite sheet_2: -8038997493256101085
+      Zero Sector pixel UI sprite sheet_20: 9170581696236293159
+      Zero Sector pixel UI sprite sheet_21: -4417990987691474498
+      Zero Sector pixel UI sprite sheet_22: 2975150178048335989
+      Zero Sector pixel UI sprite sheet_23: 2796878865505071088
+      Zero Sector pixel UI sprite sheet_24: 6321151619044141464
+      Zero Sector pixel UI sprite sheet_25: -7183122418478749220
+      Zero Sector pixel UI sprite sheet_26: 4197368684163469584
+      Zero Sector pixel UI sprite sheet_27: 4494393691085370838
+      Zero Sector pixel UI sprite sheet_28: 6583205365137648674
+      Zero Sector pixel UI sprite sheet_29: -6712067503589499874
+      Zero Sector pixel UI sprite sheet_3: 3737209104461035845
+      Zero Sector pixel UI sprite sheet_30: -6309806794718000494
+      Zero Sector pixel UI sprite sheet_31: 5354433169668215801
+      Zero Sector pixel UI sprite sheet_32: 5566690092197647821
+      Zero Sector pixel UI sprite sheet_33: 8932142779902098532
+      Zero Sector pixel UI sprite sheet_34: -1344033270872899614
+      Zero Sector pixel UI sprite sheet_35: -5824753325026839891
+      Zero Sector pixel UI sprite sheet_36: 3577542894665878267
+      Zero Sector pixel UI sprite sheet_37: 8358644842408379769
+      Zero Sector pixel UI sprite sheet_39: -5812404113475663472
+      Zero Sector pixel UI sprite sheet_4: 5958241712127875382
+      Zero Sector pixel UI sprite sheet_40: 5976203408178207952
+      Zero Sector pixel UI sprite sheet_41: -5457122991778741504
+      Zero Sector pixel UI sprite sheet_42: 2097009243083073484
+      Zero Sector pixel UI sprite sheet_43: -2772112731334976572
+      Zero Sector pixel UI sprite sheet_44: 3259639442422932574
+      Zero Sector pixel UI sprite sheet_45: -6678888915965846529
+      Zero Sector pixel UI sprite sheet_46: -2848418685146669931
+      Zero Sector pixel UI sprite sheet_47: 5927886965551363009
+      Zero Sector pixel UI sprite sheet_48: 2425528274429107532
+      Zero Sector pixel UI sprite sheet_49: 1239053799464026547
+      Zero Sector pixel UI sprite sheet_5: -2653092525191328998
+      Zero Sector pixel UI sprite sheet_50: 6633518719884689090
+      Zero Sector pixel UI sprite sheet_51: -6712707250762506841
+      Zero Sector pixel UI sprite sheet_52: 1397506630083412078
+      Zero Sector pixel UI sprite sheet_53: 3549103462558364548
+      Zero Sector pixel UI sprite sheet_54: -2093947374815335339
+      Zero Sector pixel UI sprite sheet_55: 7161145895811654932
+      Zero Sector pixel UI sprite sheet_56: -6426107916821974547
+      Zero Sector pixel UI sprite sheet_57: 8381431040046197494
+      Zero Sector pixel UI sprite sheet_58: -8201043240786822694
+      Zero Sector pixel UI sprite sheet_59: -727138798818154658
+      Zero Sector pixel UI sprite sheet_6: 2289903252817442037
+      Zero Sector pixel UI sprite sheet_60: 2334891476867981571
+      Zero Sector pixel UI sprite sheet_61: -3561110291055695397
+      Zero Sector pixel UI sprite sheet_62: -323100049643159797
+      Zero Sector pixel UI sprite sheet_63: 2109593171234298318
+      Zero Sector pixel UI sprite sheet_64: -6664754495647932914
+      Zero Sector pixel UI sprite sheet_65: 370567509631684002
+      Zero Sector pixel UI sprite sheet_66: -4764366161389736544
+      Zero Sector pixel UI sprite sheet_67: 5064855948492619802
+      Zero Sector pixel UI sprite sheet_68: 7283820635931205145
+      Zero Sector pixel UI sprite sheet_69: -3025811001946469226
+      Zero Sector pixel UI sprite sheet_7: 3607269326222233834
+      Zero Sector pixel UI sprite sheet_70: -6723604664006428074
+      Zero Sector pixel UI sprite sheet_71: 370015494958143011
+      Zero Sector pixel UI sprite sheet_72: 6501192372679575738
+      Zero Sector pixel UI sprite sheet_73: -7319478255009284396
+      Zero Sector pixel UI sprite sheet_74: -4564400271260283558
+      Zero Sector pixel UI sprite sheet_77: 4037708636314713997
+      Zero Sector pixel UI sprite sheet_78: -2555007609524206081
+      Zero Sector pixel UI sprite sheet_79: -64719800738837774
+      Zero Sector pixel UI sprite sheet_8: 3537602584024144073
+      Zero Sector pixel UI sprite sheet_80: -7621122149081469362
+      Zero Sector pixel UI sprite sheet_81: 3149924350105234688
+      Zero Sector pixel UI sprite sheet_82: -4561041593795981767
+      Zero Sector pixel UI sprite sheet_83: -2653228687884839814
+      Zero Sector pixel UI sprite sheet_84: -8483625168661176979
+      Zero Sector pixel UI sprite sheet_85: -8246845760723126048
+      Zero Sector pixel UI sprite sheet_86: -951103733407341928
+      Zero Sector pixel UI sprite sheet_87: 4217388876472570102
+      Zero Sector pixel UI sprite sheet_88: -7345858169275696085
+      Zero Sector pixel UI sprite sheet_89: 6741994578655425625
+      Zero Sector pixel UI sprite sheet_9: 3897026178906183035
+      Zero Sector pixel UI sprite sheet_90: -8522793318076517707
+      Zero Sector pixel UI sprite sheet_91: -6845147434505042593
+      Zero Sector pixel UI sprite sheet_92: 2051634562154409713
+      Zero Sector pixel UI sprite sheet_93: 2519764790855156058
+      Zero Sector pixel UI sprite sheet_94: -2954529051894675949
+      Zero Sector pixel UI sprite sheet_95: 8828899344863376085
+      Zero Sector pixel UI sprite sheet_96: 8545827637348509274
+      Zero Sector pixel UI sprite sheet_97: -3452322334179885032
+      Zero Sector pixel UI sprite sheet_98: -3257863451416555001
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

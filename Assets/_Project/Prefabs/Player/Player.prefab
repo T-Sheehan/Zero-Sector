@@ -287,8 +287,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.04
-      minScalar: 0.02
+      scalar: 0.4
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -5307,8 +5307,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.04
-      minScalar: 0.02
+      scalar: 0.4
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -9873,6 +9873,9 @@ GameObject:
   - component: {fileID: 924063796715372336}
   - component: {fileID: 7058437259325516301}
   - component: {fileID: -1111330244772381309}
+  - component: {fileID: 8990042449728529261}
+  - component: {fileID: 3861702086175360430}
+  - component: {fileID: 3901886203589664374}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -9940,10 +9943,10 @@ MonoBehaviour:
   bulletPrefab: {fileID: 4857867978529002617, guid: b102b630c7a67824e9a7d03e37217ffd, type: 3}
   projectileParent: {fileID: 0}
   mass: 1
-  thrustForce: 4
-  initialSpeed: 3
-  maxAcceleration: 14
-  maxSpeed: 14
+  thrustForce: 24
+  initialSpeed: 1.5
+  maxAcceleration: 30
+  maxSpeed: 8
 --- !u!114 &5941069271044157231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9971,8 +9974,8 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5905081453573563192}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+      - m_Target: {fileID: 3901886203589664374}
+        m_TargetAssemblyTypeName: PlayerInputHandler, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
         m_Arguments:
@@ -9987,8 +9990,8 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d,/Keyboard/pageUp,/Keyboard/pageDown,/Keyboard/leftArrow,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5905081453573563192}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+      - m_Target: {fileID: 3901886203589664374}
+        m_TargetAssemblyTypeName: PlayerInputHandler, Assembly-CSharp
         m_MethodName: OnFire
         m_Mode: 0
         m_Arguments:
@@ -10003,8 +10006,8 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Shoot[/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5905081453573563192}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+      - m_Target: {fileID: 3901886203589664374}
+        m_TargetAssemblyTypeName: PlayerInputHandler, Assembly-CSharp
         m_MethodName: OnDash
         m_Mode: 0
         m_Arguments:
@@ -10017,6 +10020,46 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 8a683937-d5db-4a69-8c62-8285d611eb07
     m_ActionName: 'Gameplay/Dash[/Keyboard/leftShift]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3901886203589664374}
+        m_TargetAssemblyTypeName: PlayerInputHandler, Assembly-CSharp
+        m_MethodName: OnLook
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 10c52bfe-5f0e-4031-bff7-b7090734d7de
+    m_ActionName: Gameplay/AimAction
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: be950d5f-c04d-47d0-ba5d-6e731f345e47
+    m_ActionName: 'UI/Point[/Mouse/position]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3791bc74-8ac1-4c82-af32-c07c2f37ae1d
+    m_ActionName: 'UI/Click[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 1da951de-c1b5-4277-b80f-df6dfa00753f
+    m_ActionName: 'UI/Navigate[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 4204e13b-a156-44de-8863-6aec4e3ee9de
+    m_ActionName: 'UI/Submit[/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 34c1d2de-796b-4d83-8d0a-c7d8e890458f
+    m_ActionName: 'UI/Cancel[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 862176d0-ba9b-432d-92ad-dde4720a67e7
+    m_ActionName: 'UI/ScrollWheel[/Mouse/scroll]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay
@@ -10053,6 +10096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133e096f4151d5542815a3c6087592fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  healthUI: {fileID: 0}
 --- !u!114 &924063796715372336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10095,6 +10139,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldGhostRenderer
   gameplayCamera: {fileID: 0}
   visibilityPadding: 0.2
+--- !u!114 &8990042449728529261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5255065382248699254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa7c5c09ecb6d24c96ddbf1ee8de3a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TiltMovementInput
+  maximumTiltAngle: 45
+  deadZoneAngle: 3
+  smoothing: 10
+  swapAxes: 0
+  invertX: 0
+  invertY: 0
+--- !u!114 &3861702086175360430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5255065382248699254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 675487a5922cfa140abf80de5c959042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAutoAim
+  targetingRange: 6
+  searchInterval: 0.15
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &3901886203589664374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5255065382248699254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f364b995a9b39564a905a03981c87d71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
+  player: {fileID: 5905081453573563192}
+  autoAim: {fileID: 3861702086175360430}
+  tiltMovement: {fileID: 8990042449728529261}
+  leftJoystick: {fileID: 0}
+  aimDeadZone: 0.05
+  testMobileControlsInEditor: 0
 --- !u!1 &7616306493944897492
 GameObject:
   m_ObjectHideFlags: 0

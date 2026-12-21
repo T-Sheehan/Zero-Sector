@@ -1,0 +1,3 @@
+C:\Thomas\Personal\Projects\Bosconian Shooter\Zero-Sector\Zero-Sector\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Thomas\Personal\Projects\Bosconian Shooter\Zero-Sector\Zero-Sector\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\FramePacing\CMakeLists.txt
+C:\Thomas\Personal\Projects\Bosconian Shooter\Zero-Sector\Zero-Sector\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt

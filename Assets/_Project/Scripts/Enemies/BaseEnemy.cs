@@ -173,6 +173,9 @@ public abstract class BaseEnemy : MonoBehaviour
             );
         }
 
+        AudioManager.Instance?.PlayEnemyExplosion();
+
+
         if (ScoreManager.Instance != null)
             ScoreManager.Instance.AddScore(scoreValue);
 
